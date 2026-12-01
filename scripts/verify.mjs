@@ -29,8 +29,10 @@ for (const file of required) {
 }
 
 const home = fs.readFileSync('index.html', 'utf8');
+const methods = fs.readFileSync('methods.html', 'utf8');
+const portfolioSurfaces = home + methods;
 for (const marker of [
-  '<title>Dossiya Dakou · Physics-Grounded Mathematical Engineering</title>',
+  '<title>Dossiya Dakou · Computational and Mathematical Engineering</title>',
   'assets/portfolio-v2.css',
   'assets/portfolio-v2-hero.svg',
   'assets/portfolio-v2-method.svg',
@@ -52,9 +54,9 @@ for (const marker of [
   'mathjax@3.2.2',
   'research.json'
 ]) {
-  if (!home.includes(marker)) throw new Error(`Homepage missing V2 marker: ${marker}`);
+  if (!portfolioSurfaces.includes(marker)) throw new Error(`Portfolio or methods missing V2 marker: ${marker}`);
 }
-if (/\bhttp:\/\//.test(home)) throw new Error('Insecure http:// URL found in index.html');
+if (/\bhttp:\/\//.test(portfolioSurfaces)) throw new Error('Insecure http:// URL found in index.html');
 
 const lab = fs.readFileSync('lab.html', 'utf8');
 for (const marker of [

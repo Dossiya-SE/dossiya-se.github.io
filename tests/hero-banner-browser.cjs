@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
   for(const [prefers,initial] of [['no-preference','portfolio-v2-hero-animated.svg'],['reduce','portfolio-v2-hero.svg']]){
    const page=await browser.newPage({viewport:{width:1024,height:1000},colorScheme:'dark',reducedMotion:prefers});
    const errs=[];page.on('pageerror',e=>errs.push(e.message));
-   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html',{waitUntil:'domcontentloaded'});
+   await page.goto('http://127.0.0.1:'+server.address().port+'/methods.html',{waitUntil:'domcontentloaded'});
    const img=page.locator('[data-scientific-hero]');
    const toggle=page.locator('[data-hero-motion-toggle]');
    await page.waitForFunction(()=>document.querySelector('[data-hero-motion-toggle]')?.dataset.playing);

@@ -3,11 +3,12 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const css = fs.readFileSync('assets/portfolio-v2.css','utf8');
-const html = fs.readFileSync('index.html','utf8');
+const home = fs.readFileSync('index.html','utf8');
+const html = home + fs.readFileSync('research-evidence.html','utf8') + fs.readFileSync('academic.html','utf8');
 const dyn = fs.readFileSync('assets/dynamics-v1.css','utf8');
 for (const marker of ['--bg: #05070B;', '--surface: #0D1117;', '--surface-2: #111827;', '--ink: #F5F7FA;', '--muted: #AAB7C4;', '--accent-primary: rgb(135, 206, 250);', '--accent-primary-strong: rgb(0, 191, 255);']) assert.ok(css.includes(marker), 'Missing dark design token: '+marker);
 assert.match(html, /<meta name="color-scheme" content="dark"/);
-for (const marker of ['id="about"','id="evidence"','id="skills"','class="mobile-nav"','<summary aria-label="Open navigation menu">','8,592','0.877°C','0.2165°C','National University of Singapore','ASU SURI','WorldQuant University','Lycée Technique de Natitingou']) assert.ok(html.includes(marker),'Missing evidence or mobile feature: '+marker);
+for (const marker of ['id="about"','id="evidence"','id="skills"','class="mobile-nav"','<summary aria-label="Open navigation menu">','8,592','0.877°C','0.2165°C','National University of Singapore','SURI','WorldQuant University','Lycée Technique de Natitingou']) assert.ok(html.includes(marker),'Missing evidence or mobile feature: '+marker);
 assert.ok(!html.includes('DOSSİYA'), 'Navigation name contains Turkish dotted capital I');
 assert.doesNotMatch(html, /<a[^>]*>[^<]*<\\n/,'Homepage navigation contains a literal escaped newline');
 assert.ok(css.includes('@media (prefers-reduced-motion:reduce)'),'Reduced-motion contract missing');

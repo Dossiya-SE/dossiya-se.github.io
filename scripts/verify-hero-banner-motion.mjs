@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const base=fs.readFileSync('assets/portfolio-v2-hero.svg','utf8');
 const animated=fs.readFileSync('assets/portfolio-v2-hero-animated.svg','utf8');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('methods.html','utf8');
 const css=fs.readFileSync('assets/portfolio-v2.css','utf8');
 const js=fs.readFileSync('assets/hero-banner-motion.js','utf8');
 for(const token of ['--bg:#0D1117','--accent:#87CEFA','--accent-text:#BFE8FF','CONCEPTUAL MOTION','NOT MEASURED DATA OR A CALIBRATED MODEL','@media (prefers-reduced-motion:reduce)','.motion-layer{display:none}'])

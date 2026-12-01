@@ -9,7 +9,7 @@ const manifestPath = "docs/visual-system/WEBSITE_MOTION_MANIFEST_V1.json";
 const statusPath = "docs/visual-system/MATHEMATICAL_ART_V5_MIGRATION_STATUS.md";
 const cssPath = "assets/dynamics-v1.css";
 const jsPath = "assets/research-dynamics.js";
-const indexPath = "index.html";
+const indexPath = "methods.html";
 
 for (const path of [manifestPath,statusPath,cssPath,jsPath,indexPath]) {
   if (!fs.existsSync(path)) throw new Error("Missing governed motion artifact: " + path);

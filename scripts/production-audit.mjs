@@ -72,17 +72,13 @@ function rejectMixedContent(text, label) {
 }
 
 const homeMarkers = [
-  '<title>Dossiya Dakou · Physics-Grounded Mathematical Engineering</title>',
+  '<title>Dossiya Dakou · Computational and Mathematical Engineering</title>',
   'assets/portfolio-v2.css',
-  'assets/portfolio-v2-hero.svg',
-  'assets/portfolio-v2-method.svg',
-  'assets/dynamics-v1.css',
-  'assets/research-dynamics.js',
-  'id="ptMechanismCanvas"',
-  'data-derivation-console',
+  'assets/academic-portfolio.css',
+  'methods.html',
+  'research-evidence.html',
+  'academic.html',
   'Interdependent Power–Transportation Systems',
-  'Current system boundary',
-  'Power ↔ Transportation',
   'id="research"',
   'id="method"',
   'id="mathematics"',
@@ -92,6 +88,11 @@ const homeMarkers = [
 ];
 const home = await fetchUntilMarkers('/', homeMarkers, 'homepage');
 rejectMixedContent(home.text, 'homepage');
+const methods = await fetchUntilMarkers('/methods.html', ['assets/portfolio-v2-hero.svg','assets/portfolio-v2-method.svg','assets/dynamics-v1.css','assets/research-dynamics.js','id="ptMechanismCanvas"','data-derivation-console','Current system boundary','Power ↔ Transportation','mathjax@3.2.2'], 'research methods');
+rejectMixedContent(methods.text,'research methods');
+const evidencePage = await fetchUntilMarkers('/research-evidence.html',['data-evidence-id="THESIS-01"','data-evidence-id="THESIS-03"','data-evidence-id="LEAD-02"','0.877°C'],'detailed research evidence');
+await fetchUntilMarkers('/academic.html',['Academic CV','id="profile"','id="service"'],'academic CV');
+await fetchUntilMarkers('/projects.html',['Selected projects','id="computing"'],'projects');
 
 const styles = await fetchUntilMarkers('/assets/portfolio-v2.css', [
   '--accent-primary: rgb(135, 206, 250);',
@@ -220,7 +221,6 @@ if (REQUIRE_METADATA) {
     '<link rel="canonical" href="https://dossiya-se.github.io/"',
     'property="og:title"',
     'type="application/ld+json"',
-    'mathjax@3.2.2',
     'research.json'
   ], 'homepage metadata');
 
@@ -232,7 +232,7 @@ if (REQUIRE_METADATA) {
     'github.com/Dossiya-SE/Kudo-IA',
     'github.com/Dossiya-SE/Optimization-for-sustainability-and-resilience'
   ]) {
-    if (home.text.includes(forbidden)) throw new Error(`Public homepage exposes private repository URL: ${forbidden}`);
+    if ([home.text,methods.text,evidencePage.text,lab.text].some(s=>s.includes(forbidden))) throw new Error(`Public homepage exposes private repository URL: ${forbidden}`);
   }
 
   const research = await fetchUntilMarkers('/research.json', ['"schemaVersion": "2.0.0"', '"title": "Interdependent Power–Transportation Systems"'], 'research metadata');
@@ -251,7 +251,7 @@ if (REQUIRE_METADATA) {
   const evidence = await fetchUntilMarkers('/research-evidence.json', ['"THESIS-01"', '"MATH-01"', '"THESIS-HIST-01"'], 'public evidence registry');
   const registry = JSON.parse(evidence.text);
   if (registry.entries.length !== 11) throw new Error('Public evidence registry incomplete.');
-  requireMarkers(home.text, ['0.877°C', 'data-evidence-id="THESIS-03"'], 'updated evidence cards');
+  requireMarkers(evidencePage.text, ['0.877°C', 'data-evidence-id="THESIS-03"'], 'updated evidence cards');
   requireMarkers(lab.text, ['id="verified-benchmarks"', 'data-evidence-id="THESIS-01"'], 'updated laboratory evidence');
   const robots = await fetchWithRetry('/robots.txt');
   requireMarkers(robots.text, ['User-agent: *', 'Sitemap: https://dossiya-se.github.io/sitemap.xml'], 'robots.txt');

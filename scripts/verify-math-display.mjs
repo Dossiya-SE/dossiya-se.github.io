@@ -6,7 +6,7 @@ const fail = (message) => {
   process.exitCode = 1;
 };
 
-const home = read('index.html');
+const home = read('methods.html');
 const lab = read('lab.html');
 const hero = read('assets/portfolio-v2-hero.svg');
 const method = read('assets/portfolio-v2-method.svg');

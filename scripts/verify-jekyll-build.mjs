@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = path.resolve('_site');
 
 const required = [
-  'index.html',
+  'index.html', 'research-evidence.html', 'academic.html', 'projects.html', 'methods.html', 'assets/academic-portfolio.css',
   'lab.html',
   'research/index.html',
   'thesis/index.html',
@@ -30,7 +30,7 @@ for (const relative of required) {
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const marker of [
-  '<title>Dossiya Dakou · Physics-Grounded Mathematical Engineering</title>',
+  '<title>Dossiya Dakou · Computational and Mathematical Engineering</title>',
   'assets/portfolio-v2.css',
   'Interdependent Power–Transportation Systems',
   'lab.html'
