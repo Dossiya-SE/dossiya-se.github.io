@@ -18,10 +18,42 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({headless:true});
  try{
+  // Verify the new academic homepage and its static detail routes on real Chromium.
+  fs.mkdirSync('artifacts/academic-portfolio',{recursive:true});
+  for(const width of [390,768,1280]){
+   const page=await browser.newPage({viewport:{width,height:900},colorScheme:'dark',reducedMotion:'reduce'});
+   const errs=[];page.on('pageerror',e=>errs.push(e.message));
+   const origin='http://127.0.0.1:'+server.address().port;
+   await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+   assert.equal(await page.locator('main h1').count(),1);
+   assert.equal(await page.locator('main [data-evidence-id]').count(),4);
+   assert.equal(await page.locator('main canvas').count(),0);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'homepage overflow '+width);
+   await page.keyboard.press('Tab');
+   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main','keyboard skip link');
+   if(width<=980){
+    await page.locator('.mobile-nav summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.mobile-nav').getAttribute('open'),'');
+    assert.ok(await page.locator('.mobile-nav a[href="academic.html"]').isVisible());
+    await page.keyboard.press('Enter');
+   }else assert.ok(await page.locator('.nav-links a[href="academic.html"]').isVisible());
+   await page.screenshot({path:'artifacts/academic-portfolio/home-'+width+'.png',fullPage:true});
+   for(const [route,title] of [['academic.html','Academic CV'],['projects.html','Selected projects'],['research-evidence.html','Research evidence']]){
+    const response=await page.goto(origin+'/'+route,{waitUntil:'domcontentloaded'});
+    assert.equal(response.status(),200,route);
+    assert.equal(await page.locator('main h1').textContent(),title);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'overflow '+route+' '+width);
+    if(route==='research-evidence.html')assert.equal(await page.locator('[data-evidence-id]').count(),11);
+   }
+   assert.deepEqual(errs,[],'academic page errors '+width);
+   await page.close();
+   console.log('PASS academic navigation, evidence, keyboard access and responsive layout:',width);
+  }
   for(const [prefers,initial] of [['no-preference','portfolio-v2-hero-animated.svg'],['reduce','portfolio-v2-hero.svg']]){
    const page=await browser.newPage({viewport:{width:1024,height:1000},colorScheme:'dark',reducedMotion:prefers});
    const errs=[];page.on('pageerror',e=>errs.push(e.message));
-   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html',{waitUntil:'domcontentloaded'});
+   await page.goto('http://127.0.0.1:'+server.address().port+'/methods.html',{waitUntil:'domcontentloaded'});
    const img=page.locator('[data-scientific-hero]');
    const toggle=page.locator('[data-hero-motion-toggle]');
    await page.waitForFunction(()=>document.querySelector('[data-hero-motion-toggle]')?.dataset.playing);

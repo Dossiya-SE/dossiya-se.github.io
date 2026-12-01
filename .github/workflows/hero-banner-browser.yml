@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - index.html
+      - academic.html
+      - research-evidence.html
+      - projects.html
+      - methods.html
+      - assets/academic-portfolio.css
       - assets/portfolio-v2-hero-animated.svg
       - assets/portfolio-v2-hero.svg
       - assets/hero-banner-motion.js
@@ -23,5 +28,12 @@ jobs:
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Verify moving SVG, pause, static fallback and reduced motion
+      - name: Verify academic navigation and preserved scientific motion
         run: node tests/hero-banner-browser.cjs
+      - name: Retain academic layout previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academic-portfolio-previews
+          path: artifacts/academic-portfolio/*.png
+          if-no-files-found: warn

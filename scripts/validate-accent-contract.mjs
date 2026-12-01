@@ -8,6 +8,10 @@ const PRIMARY_CSS = path.join(ROOT, 'assets', 'portfolio-v2.css');
 const TEXT_EXTENSIONS = new Set(['.css', '.html', '.js', '.mjs', '.json', '.svg', '.md', '.py', '.yml', '.yaml']);
 const ROOT_SURFACES = [
   path.join(ROOT, 'index.html'),
+  path.join(ROOT, 'methods.html'),
+  path.join(ROOT, 'academic.html'),
+  path.join(ROOT, 'projects.html'),
+  path.join(ROOT, 'research-evidence.html'),
   path.join(ROOT, 'lab.html'),
   path.join(ROOT, 'research.json'),
   path.join(ROOT, 'assets'),

@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const css = fs.readFileSync('assets/portfolio-v2.css','utf8');
-const html = fs.readFileSync('index.html','utf8');
+const home = fs.readFileSync('index.html','utf8');
+const html = home + fs.readFileSync('research-evidence.html','utf8') + fs.readFileSync('academic.html','utf8');
 const dyn = fs.readFileSync('assets/dynamics-v1.css','utf8');
 for (const marker of ['--bg: #05070B;', '--surface: #0D1117;', '--surface-2: #111827;', '--ink: #F5F7FA;', '--muted: #AAB7C4;', '--accent-primary: rgb(135, 206, 250);', '--accent-primary-strong: rgb(0, 191, 255);']) assert.ok(css.includes(marker), 'Missing dark design token: '+marker);
 assert.match(html, /<meta name="color-scheme" content="dark"/);

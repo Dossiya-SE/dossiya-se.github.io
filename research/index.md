@@ -6,6 +6,16 @@ description: A publication view of the research system from structural evidence 
 permalink: /research/
 ---
 
+## Current research
+
+**Engineering of Power–Electrified Transportation Interdependencies for Resilience**
+
+Transformer thermal inertia, EV charging demand, temperature-dependent constraints, extreme heat, and charging-service feasibility. Conservation-based dynamics, numerical verification, inverse problems, and uncertainty. Independent coupled-system validation remains open.
+
+[Research evidence]({{ '/research-evidence.html' | relative_url }}) · [Thesis research]({{ '/thesis/' | relative_url }}) · [Mathematical methods]({{ '/methods.html' | relative_url }}) · [Computational laboratory]({{ '/lab.html' | relative_url }})
+
+## Research framework
+
 <div class="research-grid">
 {% assign ordered_stages = site.stages | sort: "stage" %}
 {% for stage in ordered_stages %}
