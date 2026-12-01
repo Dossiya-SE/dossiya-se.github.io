@@ -67,7 +67,7 @@ async function loadTaxonomy(){
  if(data.semantics?.edge_meaning!=='navigation membership only')throw Error('Invalid taxonomy edge semantics');
  const groups=data.children.map(g=>[g.name,g.children.map(n=>({id:n.repo,label:n.name,tags:n.tags||[]}))]);
  const ids=groups.flatMap(g=>g[1].map(n=>n.id));
- if(ids.length!==18||new Set(ids).size!==18)throw Error('Canonical taxonomy count or uniqueness failed');
+ if(data.inventoryAudit?.publicRepositories!==12||ids.length!==12||new Set(ids).size!==12)throw Error('Canonical taxonomy count or uniqueness failed');
  families=groups;
  for(const [name] of families){const o=document.createElement('option');o.value=name;o.textContent=name;$('family').append(o)}
  renderTree();

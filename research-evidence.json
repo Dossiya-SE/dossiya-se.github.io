@@ -114,7 +114,7 @@
       "metric": "45/45 tests",
       "result": "Eight synthetic benchmark families added across SVD, stability, ODE convergence, identifiability, Gaussian inference, UQ, bounded control and physics-constrained estimation.",
       "boundary": "Commit-specific verification; synthetic reference fixtures are not evidence of general robustness, personal mastery or empirical validation.",
-      "source": "Mathematics Research Ecosystem merge commit 3cd61232e853; verified GitHub Actions",
+      "source": "Mathematics Research Ecosystem PR #23, head 660499aa306d; GitHub Actions run 46714772404",
       "url": "https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/blob/main/12_mathematics_research_lab/CORE_BENCHMARK_PROGRAMME.md"
     }
   ],
