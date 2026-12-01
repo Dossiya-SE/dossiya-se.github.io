@@ -26,6 +26,13 @@
 
 ---
 
+
+## Scientific abstract
+
+**Scope and maturity:** Scientific communication · public research demonstrator.
+
+Connects physics-grounded engineering questions to causal mechanisms, mathematical structure, computation, uncertainty, and decisions. The portfolio includes an interactive reduced-order infrastructure model, inverse-problem and Monte Carlo demonstrations, and reproducible mathematical graphics. Its browser laboratory is a demonstrator, not a calibrated field model.
+
 ## Purpose
 
 This repository powers my public research portfolio. Its purpose is not to present mathematics as decoration or software as proof of scientific validity. It documents a research method in which **physical systems and causal mechanisms constrain the mathematical abstraction**, and mathematical structure is then used for analysis, computation, uncertainty reasoning and engineering decisions.
