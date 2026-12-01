@@ -32,3 +32,13 @@ code { color: var(--accent); }
 .research-card { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 1rem 1.1rem; }
 .provenance { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 @media (max-width:700px) { .research-nav { align-items:flex-start; flex-direction:column; padding-block:1rem; } }
+
+/* Semantic publication workflows; mathematical display remains separate. */
+.publication-workflow { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:.75rem; padding-left:0; margin:1.25rem 0; list-style:none; counter-reset:workflow-step; }
+.publication-workflow li { counter-increment:workflow-step; min-width:0; padding:1rem; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.publication-workflow li::before { content:counter(workflow-step,decimal-leading-zero); display:block; margin-bottom:.45rem; color:var(--accent); font-size:.78rem; font-weight:700; }
+.publication-workflow strong,.publication-workflow span { display:block; overflow-wrap:anywhere; }
+.publication-workflow span { color:var(--muted); font-size:.875rem; }
+.research-document { min-width:0; overflow-wrap:break-word; }
+.research-document mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding-block:.25rem; }
+@media(max-width:520px){.publication-workflow{grid-template-columns:1fr;}}
