@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-01",
+  "policy": "Public academic evidence only. Application self-reports, transcript-backed study, reported research computations, derived results, and independently executed tests remain distinct. No raw application, transcripts, contact records, identifiers, family information or confidential materials are published.",
+  "sourcePolicy": "October application information is dated. Where the current published academic profile supplies more recent research evidence, the newer result is explicitly distinguished from the older one. No admissions or scholarship award inferred from the application itself.",
+  "entries": [
+    {
+      "id": "THESIS-01",
+      "domain": "Thesis",
+      "kind": "reported preliminary computation",
+      "label": "Transformer thermal dynamics",
+      "metric": "8,592 hourly observations",
+      "result": "Conditional 24-hour hindcast RMSE: 2.317°C persistence baseline versus 0.877°C physics-based model (62.1% lower).",
+      "boundary": "Known forcing and reused evaluation windows; independent validation remains open. Not a field-calibrated coupled-system result.",
+      "source": "Public academic profile, selected research and computational evidence"
+    },
+    {
+      "id": "THESIS-02",
+      "domain": "Thesis",
+      "kind": "mathematical derivation and numerical verification",
+      "label": "Conservation, stability and identifiability",
+      "metric": "Rank 10/11",
+      "result": "Conservation-based electrothermal balances; exponential stability under specified network and forcing assumptions; second-order spatial convergence with manufactured solutions; sensitivity Jacobian rank 10/11.",
+      "boundary": "Rank refers to a specified reduced model; it does not establish identifiability of all physical parameters.",
+      "source": "Public academic profile, selected research and computational evidence"
+    },
+    {
+      "id": "THESIS-03",
+      "domain": "Thesis",
+      "kind": "reported data analysis and derived necessary bounds",
+      "label": "Electrified transportation",
+      "metric": "24.47 million measurements",
+      "result": "Analyzed 18 charging experiments; derived necessary interval-energy bounds for idealized pooled charging using 35,313 qualified sessions at 12 sites.",
+      "boundary": "Necessary bounds are not sufficient for connected-system feasibility; synchronized field validation remains open.",
+      "source": "Public academic profile, selected research and computational evidence"
+    },
+    {
+      "id": "NUS-01",
+      "domain": "Research placement",
+      "kind": "reported evidence screening",
+      "label": "Sustainability assessment",
+      "metric": "282 publications",
+      "result": "Screened 282 publications; examined 12 in depth during the placement; subsequently audited equations, units and numerical consistency across 37 studies.",
+      "boundary": "The placement and subsequent audit are distinct activities; no completed publication or meta-analysis is asserted.",
+      "source": "Application résumé and NUS experience, October 2026; public academic profile, December 2026"
+    },
+    {
+      "id": "SURI-01",
+      "domain": "Research placement",
+      "kind": "reported observational analysis",
+      "label": "Statistical research",
+      "metric": "460 responses",
+      "result": "Analyzed 460 cross-sectional responses across seven constructs using reliability analysis, Spearman correlation, ANOVA and regression; completed a research poster.",
+      "boundary": "Associations are noncausal; poster completion does not establish conference presentation.",
+      "source": "Application employment record, October 2026; public academic profile, December 2026"
+    },
+    {
+      "id": "COMP-01",
+      "domain": "Scientific computing",
+      "kind": "academic coursework",
+      "label": "Numerical methods and optimization",
+      "metric": "700 MW demand",
+      "result": "Implemented numerical linear algebra, quadrature, ODE integration and nonlinear least squares; formulated linear and integer generator selection and derived a Gomory cut closing the LP integrality gap.",
+      "boundary": "Coursework and selected executable artifacts; not a deployed optimizer.",
+      "source": "Public academic profile, selected research and computational evidence",
+      "url": "https://github.com/Dossiya-SE/Python-for-rapid-engineering-solution"
+    },
+    {
+      "id": "FIN-01",
+      "domain": "Financial engineering",
+      "kind": "collaborative coursework",
+      "label": "Stochastic modeling",
+      "metric": "5,469 VIX changes",
+      "result": "Contributed to a three-state hidden Markov model and Heston–Bates calibration with nonlinear optimization and Fourier integration.",
+      "boundary": "Collaborative academic work; no trading performance or production deployment claim.",
+      "source": "Public academic profile, selected research and computational evidence",
+      "url": "https://github.com/Dossiya-SE/dossiyadakou-mac-project"
+    },
+    {
+      "id": "ENG-01",
+      "domain": "Engineering",
+      "kind": "reported engineering experience",
+      "label": "Solar PV and hybrid systems",
+      "metric": "50 kWp installed",
+      "result": "Designed and installed 50 kWp of solar PV; developed six hybrid-system design cases totaling 342 kWp and 854 kWh of storage.",
+      "boundary": "The six design cases are separate from installed PV capacity; no claim that the proposed cases were deployed.",
+      "source": "October 2026 application résumé, professional experience"
+    },
+    {
+      "id": "LEAD-01",
+      "domain": "Leadership",
+      "kind": "reported education and outreach",
+      "label": "Student Energy",
+      "metric": "230+ trained",
+      "result": "Founded the university chapter; trained 230+ students, supported seven transitions to green jobs and reached 1,200+ students across five schools.",
+      "boundary": "Reported programme activities and transitions; outreach is not a causal impact evaluation.",
+      "source": "October 2026 application résumé, leadership and civic impact"
+    },
+    {
+      "id": "LEAD-02",
+      "domain": "Leadership",
+      "kind": "reported programme activity",
+      "label": "Digital inclusion and mentoring",
+      "metric": "2,000+ attendees",
+      "result": "Led registration and logistics for a Pan-African digital-skills forum; mentored 25 young people.",
+      "boundary": "Event scale and mentoring are distinct contributions; no individual attribution for all outcomes.",
+      "source": "October 2026 application résumé and activities"
+    },
+    {
+      "id": "MATH-01",
+      "domain": "Mathematical research ecosystem",
+      "kind": "automated verification",
+      "label": "Core mathematics benchmarks",
+      "metric": "45/45 tests",
+      "result": "Eight synthetic benchmark families added across SVD, stability, ODE convergence, identifiability, Gaussian inference, UQ, bounded control and physics-constrained estimation.",
+      "boundary": "Commit-specific verification; synthetic reference fixtures are not evidence of general robustness, personal mastery or empirical validation.",
+      "source": "Mathematics Research Ecosystem merge commit 3cd61232e853; verified GitHub Actions",
+      "url": "https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/blob/main/12_mathematics_research_lab/CORE_BENCHMARK_PROGRAMME.md"
+    }
+  ],
+  "historicalExperiments": [
+    {
+      "id": "THESIS-HIST-01",
+      "label": "Earlier top-oil experiment",
+      "result": "RMSE 0.2517°C to 0.2165°C; MAE did not improve and prediction-band coverage remained insufficient.",
+      "boundary": "Earlier website record, distinct evaluation configuration; do not compare directly with THESIS-01.",
+      "source": "Prior research.json and homepage"
+    }
+  ]
+}

@@ -227,7 +227,10 @@ if (REQUIRE_METADATA) {
   for (const forbidden of [
     'github.com/Dossiya-SE/MSE-thesis',
     'github.com/Dossiya-SE/infrastructure-interface-resilience-review',
-    'github.com/Dossiya-SE/responsible-gold-access-network-rgan'
+    'github.com/Dossiya-SE/responsible-gold-access-network-rgan',
+    'github.com/Dossiya-SE/Dossiya-SE-mscfe-quantitative-finance-lab',
+    'github.com/Dossiya-SE/Kudo-IA',
+    'github.com/Dossiya-SE/Optimization-for-sustainability-and-resilience'
   ]) {
     if (home.text.includes(forbidden)) throw new Error(`Public homepage exposes private repository URL: ${forbidden}`);
   }
@@ -245,6 +248,11 @@ if (REQUIRE_METADATA) {
     throw new Error('Scientific-integrity invariant missing from production metadata.');
   }
 
+  const evidence = await fetchUntilMarkers('/research-evidence.json', ['"THESIS-01"', '"MATH-01"', '"THESIS-HIST-01"'], 'public evidence registry');
+  const registry = JSON.parse(evidence.text);
+  if (registry.entries.length !== 11) throw new Error('Public evidence registry incomplete.');
+  requireMarkers(home.text, ['0.877°C', 'data-evidence-id="THESIS-03"'], 'updated evidence cards');
+  requireMarkers(lab.text, ['id="verified-benchmarks"', 'data-evidence-id="THESIS-01"'], 'updated laboratory evidence');
   const robots = await fetchWithRetry('/robots.txt');
   requireMarkers(robots.text, ['User-agent: *', 'Sitemap: https://dossiya-se.github.io/sitemap.xml'], 'robots.txt');
 

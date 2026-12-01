@@ -373,3 +373,7 @@ The current verification system checks, among other things:
 <p align="center">
   <strong>Observe the physical system. Identify the mechanism. Formalize mathematically. Compute. Validate. Intervene.</strong>
 </p>
+
+## Public evidence reconciliation — December 2026
+
+The [versioned evidence registry](research-evidence.json) separates dated application-reported engineering and leadership achievements, the current published academic profile's reported research computations, and commit-specific benchmark verification. The [portfolio](index.html) and [laboratory](lab.html#verified-benchmarks) link the same evidence identifiers. The older top-oil evaluation is retained as a different historical configuration. The public atlas contains only public repositories; the original application and academic records are not included. Run `node scripts/verify-public-evidence.mjs` to verify the public evidence and navigation contract.

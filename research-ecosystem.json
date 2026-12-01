@@ -19,29 +19,6 @@
       "description": "Active or developing research frameworks and scientific-method repositories.",
       "children": [
         {
-          "name": "MSE-thesis",
-          "repo": "MSE-thesis",
-          "status": "not accessible from connected account (2026-11-13)",
-          "tags": [
-            "power–electrified transportation",
-            "extreme heat",
-            "state + time",
-            "resilience"
-          ],
-          "linkStatus": "unverified"
-        },
-        {
-          "name": "Infrastructure Interface Resilience Review",
-          "repo": "infrastructure-interface-resilience-review",
-          "status": "research review",
-          "tags": [
-            "interfaces",
-            "uncertainty",
-            "cascades",
-            "recovery"
-          ]
-        },
-        {
           "name": "Mathematics Exploration for Sustainable Resilience",
           "repo": "Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience",
           "status": "research platform",
@@ -51,18 +28,6 @@
             "scientific visualization",
             "verification"
           ]
-        },
-        {
-          "name": "Optimization for Sustainability and Resilience",
-          "repo": "Optimization-for-sustainability-and-resilience",
-          "status": "external repository owner; attribution to verify",
-          "tags": [
-            "optimization",
-            "control",
-            "resilience",
-            "sustainability"
-          ],
-          "linkStatus": "unverified"
         }
       ]
     },
@@ -79,17 +44,6 @@
             "resilience",
             "optimization",
             "deployment"
-          ]
-        },
-        {
-          "name": "Responsible Gold Access Network",
-          "repo": "responsible-gold-access-network-rgan",
-          "status": "design hypothesis",
-          "tags": [
-            "systems engineering",
-            "measurement",
-            "security",
-            "LCSA"
           ]
         },
         {
@@ -160,17 +114,6 @@
             "time series",
             "model risk"
           ]
-        },
-        {
-          "name": "MScFE Quantitative Finance Lab",
-          "repo": "Dossiya-SE-mscfe-quantitative-finance-lab",
-          "status": "quantitative research lab",
-          "tags": [
-            "derivatives",
-            "portfolio",
-            "machine learning",
-            "validation"
-          ]
         }
       ]
     },
@@ -186,16 +129,6 @@
             "Streamlit",
             "API integration",
             "evaluation boundary"
-          ]
-        },
-        {
-          "name": "Kudos IA",
-          "repo": "Kudo-IA",
-          "status": "product prototype",
-          "tags": [
-            "scholarship support",
-            "decision support",
-            "fairness"
           ]
         },
         {
@@ -238,13 +171,11 @@
     }
   ],
   "inventoryAudit": {
-    "asOf": "2026-11-13",
-    "classifiedEntries": 18,
+    "asOf": "2026-12-01",
+    "classifiedEntries": 12,
     "accessibleAccountRepositories": 16,
-    "unverifiedOrExternallyOwned": [
-      "MSE-thesis",
-      "Optimization-for-sustainability-and-resilience"
-    ],
-    "note": "A classification entry is not proof of current GitHub account ownership or accessibility."
+    "publicRepositories": 12,
+    "restrictedRepositories": 4,
+    "note": "Public navigation includes only the twelve public repositories. Restricted repositories and unverified external entries are omitted."
   }
 }
