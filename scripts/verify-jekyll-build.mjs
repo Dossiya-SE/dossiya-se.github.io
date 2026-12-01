@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import './verify-publication-math.mjs';
 
 const root = path.resolve('_site');
 
