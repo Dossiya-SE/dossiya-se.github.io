@@ -254,3 +254,7 @@ No result should be described as empirical, calibrated or validated unless the c
 A public research portfolio must not imply that private repositories are publicly inspectable. Projects backed by private repositories are therefore described publicly without linking visitors to inaccessible source locations. Public repositories are linked directly.
 
 This boundary is about access transparency, not scientific status: a private project may still be methodologically rigorous, while a public repository may still contain demonstrator-only results.
+
+## 14. Versioned evidence registry
+
+`research-evidence.json` records public-safe evidence identifiers, stated sources, evidence classes, quantitative outcomes and limitations. Reported conditional research computations are not independently reproduced by a website test. The current 24-hour hindcast and historical top-oil experiment have distinct identifiers. The canonical eight synthetic core benchmark families remain in the Mathematics Research Ecosystem repository; the lab links their source, mathematical oracles and commit-specific CI rather than duplicating their implementation. The public site never embeds the underlying application or transcripts. `npm run verify` checks the registry, displayed evidence, numerical consistency and public-repository boundaries.

@@ -114,6 +114,7 @@
         </div>
         <div class="hero-actions">
           <a class="button primary" href="#research">Current research architecture</a>
+          <a class="button ghost" href="#verified-benchmarks">Verified benchmarks</a>
           <a class="button ghost" href="#laboratory">Run generalized demonstrator</a>
           <a class="button ghost" href="index.html">Return to portfolio</a>
           <a class="button ghost" href="https://github.com/Dossiya-SE" rel="me">GitHub ↗</a>
@@ -164,7 +165,7 @@
         <article class="research-program-card">
           <span class="status">Current research · primary physical boundary</span>
           <h3>Interdependent Power–Transportation Resilience</h3>
-          <p>Two-way power–transportation dependencies, dynamic interfaces, disturbance propagation, viability, uncertainty, restoration and constrained engineering intervention.</p>
+          <p>Engineering of Power–Electrified Transportation Interdependencies for Resilience: transformer thermal inertia, EV charging demand, temperature-dependent operating constraints and charging-service feasibility under extreme heat and uncertainty. Directed physical mechanisms require evidence; reciprocal coupling is not established merely by shared heat exposure.</p>
           <small>Boundary: current physical research scope is Power + Transportation. Information and organization are supporting layers; generalized four-sector simulation remains a laboratory demonstrator.</small>
         </article>
         <article class="research-program-card">
@@ -195,11 +196,29 @@
         <article class="research-program-card">
           <span class="status">Public mathematical research ecosystem</span>
           <h3>Mathematics, Geometry and Scientific Computing</h3>
-          <p>Source-grounded mathematics, differential geometry, dynamical systems, networks, numerical methods, reproducible visual mathematics and formal-verification directions.</p>
+          <p>Source-grounded mathematics, dynamical systems, numerical analysis, inverse problems, statistical inference, uncertainty quantification, optimization and control. Differential geometry is the first integrated demonstrator, not the limit of the ecosystem.</p>
           <small>Boundary: source theorem ≠ original contribution; mathematical visualization ≠ empirical validation.</small>
-          <p><a href="https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE">Mathematics ecosystem ↗</a></p>
+          <p><a href="https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE">Mathematics ecosystem ↗</a> · <a href="https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/blob/main/12_mathematics_research_lab/CORE_BENCHMARK_PROGRAMME.md">Eight verified benchmark families ↗</a></p>
         </article>
       </div>
+    </section>
+
+    <section class="section-pad shell" id="verified-benchmarks" aria-labelledby="verified-benchmarks-title">
+      <div class="section-heading"><p class="eyebrow">Reference implementations and research evidence</p><h2 id="verified-benchmarks-title">From analytical reference to verified computation</h2><p>The canonical core benchmark programme is maintained in the Mathematics Research Ecosystem. No duplicate implementation is introduced here. Eight synthetic families passed their declared tests in the 45-test suite in the pre-merge verification for PR #23 (head 660499aa306d).</p></div>
+      <div class="research-program-grid">
+      <article class="research-program-card"><span class="status">Synthetic verification fixture</span><h3>Linear algebra and numerical analysis</h3><p>SVD; conditioning; Crank–Nicolson convergence and conservation.</p></article>
+<article class="research-program-card"><span class="status">Synthetic verification fixture</span><h3>Dynamics and inverse problems</h3><p>Lyapunov certificate; parameter-scaling ambiguity and sensitivity rank.</p></article>
+<article class="research-program-card"><span class="status">Synthetic verification fixture</span><h3>Inference and uncertainty</h3><p>Gaussian sequential update; seeded Monte Carlo against analytical moments.</p></article>
+<article class="research-program-card"><span class="status">Synthetic verification fixture</span><h3>Optimization and physics-constrained estimation</h3><p>Bounded one-step quadratic control; equality-constrained least squares.</p></article>
+      </div><p><a href="https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/blob/main/12_mathematics_research_lab/CORE_BENCHMARK_PROGRAMME.md">Specifications and analytical references</a> · <a href="https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/blob/main/07_mathematical_computing/python/core_benchmarks.py">Executable Python code</a> · <a href="https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/actions/runs/46714772404">Commit-specific CI</a></p>
+      <p>These fixtures are not thesis calibration, a PDE validation campaign, or trained physics-informed neural networks.</p>
+      <div class="section-heading"><h2>Reported thesis research evidence</h2><p>Separate from the synthetic browser models below. Every result retains its observation, evaluation and validation boundary.</p></div>
+      <div class="evidence-grid"><article class="evidence-card" data-evidence-id="THESIS-01"><span class="evidence-type">reported preliminary computation</span><strong class="evidence-value">8,592 hourly observations</strong><h3>Transformer thermal dynamics</h3><p>Conditional 24-hour hindcast RMSE: 2.317°C persistence baseline versus 0.877°C physics-based model (62.1% lower).</p><span class="evidence-boundary">Known forcing and reused evaluation windows; independent validation remains open. Not a field-calibrated coupled-system result.</span></article>
+<article class="evidence-card" data-evidence-id="THESIS-02"><span class="evidence-type">mathematical derivation and numerical verification</span><strong class="evidence-value">Rank 10/11</strong><h3>Conservation, stability and identifiability</h3><p>Conservation-based electrothermal balances; exponential stability under specified network and forcing assumptions; second-order spatial convergence with manufactured solutions; sensitivity Jacobian rank 10/11.</p><span class="evidence-boundary">Rank refers to a specified reduced model; it does not establish identifiability of all physical parameters.</span></article>
+<article class="evidence-card" data-evidence-id="THESIS-03"><span class="evidence-type">reported data analysis and derived necessary bounds</span><strong class="evidence-value">24.47 million measurements</strong><h3>Electrified transportation</h3><p>Analyzed 18 charging experiments; derived necessary interval-energy bounds for idealized pooled charging using 35,313 qualified sessions at 12 sites.</p><span class="evidence-boundary">Necessary bounds are not sufficient for connected-system feasibility; synchronized field validation remains open.</span></article>
+<article class="evidence-card" data-evidence-id="NUS-01"><span class="evidence-type">reported evidence screening</span><strong class="evidence-value">282 publications</strong><h3>Sustainability assessment</h3><p>Screened 282 publications; examined 12 in depth during the placement; subsequently audited equations, units and numerical consistency across 37 studies.</p><span class="evidence-boundary">The placement and subsequent audit are distinct activities; no completed publication or meta-analysis is asserted.</span></article>
+<article class="evidence-card" data-evidence-id="SURI-01"><span class="evidence-type">reported observational analysis</span><strong class="evidence-value">460 responses</strong><h3>Statistical research</h3><p>Analyzed 460 cross-sectional responses across seven constructs using reliability analysis, Spearman correlation, ANOVA and regression; completed a research poster.</p><span class="evidence-boundary">Associations are noncausal; poster completion does not establish conference presentation.</span></article></div>
+      <p><a href="research-evidence.json">Versioned evidence registry ↗</a></p>
     </section>
 
     <section id="mathematics" class="section-pad band">

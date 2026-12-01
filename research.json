@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedOn": "2026-11-13",
+  "generatedOn": "2026-12-01",
   "person": {
     "name": "Dossiya Dakou",
     "github": "https://github.com/Dossiya-SE",
@@ -28,7 +28,7 @@
       "information",
       "organization"
     ],
-    "problem": "Identify physically defensible cross-sector mechanisms, represent their coupled dynamics, characterize viable operating regions and support engineering intervention under disturbance and uncertainty.",
+    "problem": "Investigate transformer thermal inertia, EV charging demand and temperature-dependent operating constraints under extreme heat and uncertainty, and assess charging-service feasibility.",
     "formalProgression": [
       "R_phys",
       "C",
@@ -39,15 +39,31 @@
       "u_star"
     ],
     "mathematicalFoundations": [
-      "differential geometry",
-      "graph theory and topology",
-      "analysis and differential equations",
-      "dynamical systems",
-      "probability and stochastic processes",
-      "optimization and control"
+      "dynamical systems and mathematical modeling",
+      "numerical analysis and scientific computing",
+      "inverse problems and identifiability",
+      "statistical inference and uncertainty quantification",
+      "optimization and control",
+      "physics-informed learning (research direction)",
+      "differential geometry where justified"
     ],
     "status": "ongoing thesis; preliminary computational findings",
     "preliminaryModelEvidence": {
+      "evidenceId": "THESIS-01",
+      "nObservations": 8592,
+      "hindcastHorizonHours": 24,
+      "persistenceRMSEC": 2.317,
+      "physicsRMSEC": 0.877,
+      "reportedReductionPercent": 62.1,
+      "qualifications": [
+        "Known forcing",
+        "Reused evaluation",
+        "Independent validation planned",
+        "Not connected-system field validation"
+      ]
+    },
+    "thesisTitle": "Engineering of Power–Electrified Transportation Interdependencies for Resilience",
+    "historicalModelEvidence": {
       "nObservations": 8592,
       "reportedTopOilRMSEBeforeC": 0.2517,
       "reportedTopOilRMSEAfterC": 0.2165,
@@ -56,7 +72,8 @@
         "Prediction-band holdout coverage remained insufficient",
         "Field validation not established"
       ],
-      "sourceBoundary": "User-supplied 2026 portfolio implementation brief; verify against research notebooks and CV before treating as publication-grade result"
+      "sourceBoundary": "User-supplied 2026 portfolio implementation brief; verify against research notebooks and CV before treating as publication-grade result",
+      "evaluationBoundary": "Earlier separate top-oil configuration; not the conditional 24-hour hindcast."
     }
   },
   "educationPublicSafe": [
@@ -78,13 +95,22 @@
       "title": "Master of Science in Engineering, Sustainable Engineering",
       "institution": "Arizona State University",
       "status": "ongoing",
-      "creditCountNote": "Completed credits omitted pending transcript reconciliation"
+      "creditCountNote": "Completed credits omitted pending transcript reconciliation",
+      "academicRecord": {
+        "gpa": 4,
+        "scale": 4,
+        "asOf": "2026-08-15"
+      }
     },
     {
       "title": "Master of Science in Financial Engineering",
       "institution": "WorldQuant University",
       "status": "ongoing",
-      "portfolioRole": "parallel graduate training in stochastic modeling, scientific computing and model-risk analysis"
+      "portfolioRole": "parallel graduate training in stochastic modeling, scientific computing and model-risk analysis",
+      "foundationsCertificate": {
+        "conferred": "2026-02-24",
+        "averagePercent": 93
+      }
     }
   ],
   "researchExperience": [
@@ -104,7 +130,8 @@
           "focus": "Literature evidence screening and method appraisal",
           "screenedPublications": 282,
           "analyzedInDepthDuringPlacement": 12,
-          "status": "research placement"
+          "status": "research placement",
+          "subsequentEquationAuditStudies": 37
         }
       ],
       "attribution": "Research under faculty supervision; publication outcomes not asserted"
@@ -114,25 +141,36 @@
       "role": "Student researcher, engineering-education study",
       "year": 2026,
       "status": "completed",
-      "sample": "approximately 460 analyzed survey responses (exact denominator to reconcile)",
+      "sample": "460 cross-sectional survey responses across seven constructs",
       "methods": [
         "reliability analysis",
         "ANOVA",
         "Spearman correlation",
         "regression"
       ],
-      "validationBoundary": "Observational survey analysis does not establish causal relationships"
+      "validationBoundary": "Observational survey analysis does not establish causal relationships",
+      "poster": "completed technical research poster; in-person presentation not claimed"
     }
   ],
   "publicProjects": [
     {
-      "title": "Mathematics for Sustainable Resilience",
+      "title": "Mathematics Research Ecosystem",
+      "repository": "https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE",
+      "visibility": "public"
+    },
+    {
+      "title": "Mathematics Exploration for Sustainable Resilience",
       "repository": "https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience",
       "visibility": "public"
     },
     {
-      "title": "Optimization for Sustainability and Resilience",
-      "repository": "https://github.com/Dossiya-SE/Optimization-for-sustainability-and-resilience",
+      "title": "Python for Rapid Engineering Solutions",
+      "repository": "https://github.com/Dossiya-SE/Python-for-rapid-engineering-solution",
+      "visibility": "public"
+    },
+    {
+      "title": "Financial Engineering Models",
+      "repository": "https://github.com/Dossiya-SE/dossiyadakou-mac-project",
       "visibility": "public"
     },
     {
@@ -141,10 +179,14 @@
       "visibility": "public"
     },
     {
-      "title": "MScFE Quantitative Finance Lab",
-      "repository": "https://github.com/Dossiya-SE/Dossiya-SE-mscfe-quantitative-finance-lab",
-      "visibility": "public",
-      "focus": "Collaborative stochastic modeling, machine learning, pricing and model validation"
+      "title": "Mathematical Surface Engineering",
+      "repository": "https://github.com/Dossiya-SE/Math-Surface-Engineer-Demo",
+      "visibility": "public"
+    },
+    {
+      "title": "Agentic AI for Zotero",
+      "repository": "https://github.com/Dossiya-SE/Agentic-AI-for-Zotero",
+      "visibility": "public"
     }
   ],
   "legacyDemonstrator": {
@@ -170,6 +212,8 @@
   "resources": {
     "rigor": "https://dossiya-se.github.io/RESEARCH_RIGOR.md",
     "lab": "https://dossiya-se.github.io/lab.html",
-    "orcid": "https://orcid.org/0009-0004-1071-9948"
+    "orcid": "https://orcid.org/0009-0004-1071-9948",
+    "evidence": "https://dossiya-se.github.io/research-evidence.json",
+    "ecosystem": "https://dossiya-se.github.io/research-ecosystem.html"
   }
 }

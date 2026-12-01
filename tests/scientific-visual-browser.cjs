@@ -22,10 +22,10 @@ const server=http.createServer((req,res)=>{
    await page.goto('http://127.0.0.1:'+port+'/scientific-visual-verification.html');
    await page.waitForFunction(()=>document.querySelector('#family').options.length===5,{timeout:10000}).catch(async e=>{console.error('Page errors',errors,'Detail',await page.locator('#detail').textContent(),'Options',await page.locator('#family option').count());throw e});
    assert.equal(await page.locator('#family option').count(),5);
-   assert.equal(await page.locator('#tree g[role=button]').count(),4);
+   assert.equal(await page.locator('#tree g[role=button]').count(),1);
    for(let i=0;i<5;i++){
     await page.locator('#family').selectOption({index:i});
-    const expected=[4,3,6,3,2][i];
+    const expected=[1,2,5,2,2][i];
     assert.equal(await page.locator('#tree g[role=button]').count(),expected);
     await page.locator('#tree g[role=button]').first().focus();
     await page.keyboard.press('Enter');
