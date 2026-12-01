@@ -181,7 +181,7 @@ for (const marker of [
 ]) {
   if (!dynamicsJs.includes(marker)) throw new Error(`Dynamic research module missing marker: ${marker}`);
 }
-if (!home.includes('K_{\\mathrm{svc}}')) throw new Error('Homepage service-admissibility boundary is missing.');
+if (!methods.includes('K_{\\mathrm{svc}}')) throw new Error('Homepage service-admissibility boundary is missing.');
 if (!lab.includes('g_\\psi=dp^2+\\psi^2dm^2')) throw new Error('Lab metric definition is missing.');
 
 const noGoldVisualFiles = [

@@ -377,3 +377,7 @@ The current verification system checks, among other things:
 ## Public evidence reconciliation — December 2026
 
 The [versioned evidence registry](research-evidence.json) separates dated application-reported engineering and leadership achievements, the current published academic profile's reported research computations, and commit-specific benchmark verification. The [portfolio](index.html) and [laboratory](lab.html#verified-benchmarks) link the same evidence identifiers. The older top-oil evaluation is retained as a different historical configuration. The public atlas contains only public repositories; the original application and academic records are not included. Run `node scripts/verify-public-evidence.mjs` to verify the public evidence and navigation contract.
+
+## Academic navigation — December 2026
+
+The homepage is a concise academic introduction. Detailed [research evidence](research-evidence.html), [projects](projects.html), [academic CV](academic.html), and [mathematical methods](methods.html) are separate public surfaces. The [laboratory](lab.html) retains executable demonstrators and links the evidence. All scientific engines, source records and numerical tolerances are unchanged. Homepage hero motion and the mechanism explorer are relocated to `methods.html`, with the same verification requirements. The CV is a public summary, not an uploaded application or transcript.
