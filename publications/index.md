@@ -2,7 +2,6 @@
 layout: research
 title: Publications
 kicker: Research outputs
-description: Publication records generated from governed metadata rather than duplicated across hand-maintained pages.
 permalink: /publications/
 ---
 
