@@ -44,3 +44,20 @@ test('anisotropic metric changes distance while preserving membership sign', () 
   assert.ok(e > 0 && g > 0);
   assert.notEqual(Number(e.toFixed(8)),Number(g.toFixed(8)));
 });
+
+
+test('PT simulation terminates at a non-grid-aligned horizon', () => {
+  const rows = simulatePT({horizon:1.03,dt:0.04});
+  assert.equal(rows.at(-1).time,1.03);
+  assert.throws(() => simulatePT({dt:0}),RangeError);
+  assert.throws(() => simulatePT({power0:NaN}),RangeError);
+});
+
+test('PT summary integrates time and includes admissible boundary', () => {
+  const row = (time,power,transport) => ({time,power,transport,service:(power+transport)/2,rho:metricViabilityMargin(power,transport)});
+  const a=summarizePT([row(0,0.4,0.8),row(2,0.8,0.8)]);
+  assert.ok(Math.abs(a.viableFraction-0.875)<1e-12);
+  assert.ok(Math.abs(a.mean-0.7)<1e-12);
+  const b=summarizePT([row(0,0.45,0.75),row(1,0.45,0.75)]);
+  assert.equal(b.viableFraction,1);
+});
