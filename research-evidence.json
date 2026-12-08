@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-08",
   "policy": "Public academic evidence only. Application self-reports, transcript-backed study, reported research computations, derived results, and independently executed tests remain distinct. No raw application, transcripts, contact records, identifiers, family information or confidential materials are published.",
   "sourcePolicy": "October application information is dated. Where the current published academic profile supplies more recent research evidence, the newer result is explicitly distinguished from the older one. No admissions or scholarship award inferred from the application itself.",
   "entries": [
@@ -61,7 +61,7 @@
       "label": "Numerical methods and optimization",
       "metric": "700 MW demand",
       "result": "Implemented numerical linear algebra, quadrature, ODE integration and nonlinear least squares; formulated linear and integer generator selection and derived a Gomory cut closing the LP integrality gap.",
-      "boundary": "Coursework and selected executable artifacts; not a deployed optimizer.",
+      "boundary": "The linked repository supports the numerical coursework, not the separate generator-selection result. No deployed optimizer is claimed.",
       "source": "Public academic profile, selected research and computational evidence",
       "url": "https://github.com/Dossiya-SE/Python-for-rapid-engineering-solution"
     },
@@ -72,9 +72,8 @@
       "label": "Stochastic modeling",
       "metric": "5,469 VIX changes",
       "result": "Contributed to a three-state hidden Markov model and Heston–Bates calibration with nonlinear optimization and Fourier integration.",
-      "boundary": "Collaborative academic work; no trading performance or production deployment claim.",
-      "source": "Public academic profile, selected research and computational evidence",
-      "url": "https://github.com/Dossiya-SE/dossiyadakou-mac-project"
+      "boundary": "Collaborative coursework reported in the academic profile; the underlying project is not publicly accessible. No trading performance or production deployment claim.",
+      "source": "Public academic profile, selected research and computational evidence"
     },
     {
       "id": "ENG-01",
@@ -111,11 +110,11 @@
       "domain": "Mathematical research ecosystem",
       "kind": "automated verification",
       "label": "Core mathematics benchmarks",
-      "metric": "45/45 tests",
-      "result": "Eight synthetic benchmark families added across SVD, stability, ODE convergence, identifiability, Gaussian inference, UQ, bounded control and physics-constrained estimation.",
+      "metric": "50/50 tests",
+      "result": "Eight synthetic benchmark families; five additional regression tests cover coordinate transformations, metric domains, integration horizons and quadrature convergence.",
       "boundary": "Commit-specific verification; synthetic reference fixtures are not evidence of general robustness, personal mastery or empirical validation.",
-      "source": "Mathematics Research Ecosystem PR #23, head 660499aa306d; GitHub Actions run 46714772404",
-      "url": "https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/blob/main/12_mathematics_research_lab/CORE_BENCHMARK_PROGRAMME.md"
+      "source": "Mathematics Research Ecosystem PR #26, head 8b44763d3987c8d51c485a84af17bb20086ebcf6; GitHub Actions run 48066336468 (8 December 2026). Earlier 45/45 result: PR #23, run 46714772404.",
+      "url": "https://github.com/Dossiya-SE/Dossiya-SE-Dossiya-SE/pull/26"
     }
   ],
   "historicalExperiments": [
