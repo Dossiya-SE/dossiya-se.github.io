@@ -35,8 +35,6 @@ Connects physics-grounded engineering questions to causal mechanisms, mathematic
 
 ## Purpose
 
-This repository powers my public research portfolio. Its purpose is not to present mathematics as decoration or software as proof of scientific validity. It documents a research method in which **physical systems and causal mechanisms constrain the mathematical abstraction**, and mathematical structure is then used for analysis, computation, uncertainty reasoning and engineering decisions.
-
 The current research focus is **interdependent power and transportation infrastructure**, with information and organization represented as supporting non-physical layers when they alter physical operation, coordination, propagation or recovery.
 
 ```math
@@ -369,10 +367,6 @@ The current verification system checks, among other things:
 **LinkedIn** · https://www.linkedin.com/in/dossiya-dakou-/
 
 ---
-
-<p align="center">
-  <strong>Observe the physical system. Identify the mechanism. Formalize mathematically. Compute. Validate. Intervene.</strong>
-</p>
 
 ## Public evidence reconciliation — December 2026
 
