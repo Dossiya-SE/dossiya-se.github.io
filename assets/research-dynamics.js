@@ -117,48 +117,67 @@ export function metricViabilityMargin(power, transport, psi = 1) {
 
 export function simulatePT(options = {}) {
   const params = { ...PT_DEFAULTS, ...options };
-  const dt = Math.max(0.01, Number(params.dt));
-  const horizon = Math.max(dt, Number(params.horizon));
-  let state = [clamp(Number(params.power0)), clamp(Number(params.transport0))];
+  const dt = Number(params.dt), horizon = Number(params.horizon);
+  if (!Number.isFinite(dt) || dt <= 0 || !Number.isFinite(horizon) || horizon < 0) {
+    throw new RangeError('Require finite positive dt and nonnegative horizon');
+  }
+  for (const key of ['hazard', 'coupling', 'control']) {
+    if (!Number.isFinite(Number(params[key])) || Number(params[key]) < 0) throw new RangeError('Invalid ' + key);
+  }
+  let state = [Number(params.power0), Number(params.transport0)];
+  if (state.some(x => !Number.isFinite(x) || x < 0 || x > 1)) throw new RangeError('Initial state must lie in [0,1]^2');
   const rows = [];
-
-  for (let time = 0; time <= horizon + 1e-12; time += dt) {
-    const power = state[0];
-    const transport = state[1];
-    const service = 0.5 * (power + transport);
-    rows.push({
-      time,
-      power,
-      transport,
-      service,
-      rho: metricViabilityMargin(power, transport, 1)
-    });
-    state = rk4PTStep(time, state, dt, params);
+  let time = 0;
+  while (true) {
+    const power = state[0], transport = state[1];
+    rows.push({time, power, transport, service: 0.5 * (power + transport),
+      rho: metricViabilityMargin(power, transport, 1)});
+    if (time === horizon) break;
+    const next = Math.min(horizon, time + dt);
+    if (next <= time) throw new RangeError('Time step is below numerical resolution');
+    state = rk4PTStep(time, state, next - time, params);
+    time = next;
   }
   return rows;
 }
 
+function constraintMargins(row) {
+  return [row.power - PT_LIMITS.powerMin, row.transport - PT_LIMITS.transportMin,
+    (row.power + row.transport) / 2 - PT_LIMITS.serviceMin];
+}
+
+// Time spent in the closed service-admissible set along the piecewise-linear
+// numerical trajectory, not a computed viability kernel or safety guarantee.
+function admissibleIntervalFraction(a, b) {
+  let lo = 0, hi = 1;
+  const left = constraintMargins(a), right = constraintMargins(b);
+  for (let k = 0; k < left.length; k++) {
+    const v = left[k], w = right[k];
+    if (v < 0 && w < 0) return 0;
+    if (v < 0) lo = Math.max(lo, -v / (w - v));
+    else if (w < 0) hi = Math.min(hi, v / (v - w));
+  }
+  return Math.max(0, hi - lo);
+}
+
 export function summarizePT(rows) {
-  if (!rows?.length) {
-    return { nadir: 0, mean: 0, finalService: 0, minMargin: 0, viableFraction: 0 };
-  }
-  let nadir = Infinity;
-  let sum = 0;
-  let minMargin = Infinity;
-  let viableCount = 0;
-  for (const row of rows) {
+  if (!rows?.length) return { nadir: 0, mean: 0, finalService: 0, minMargin: 0, viableFraction: 0 };
+  let nadir = Infinity, minMargin = Infinity, area = 0, admissibleDuration = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
     nadir = Math.min(nadir, row.service);
-    sum += row.service;
     minMargin = Math.min(minMargin, row.rho);
-    if (row.rho > 0) viableCount += 1;
+    if (i === 0) continue;
+    const previous = rows[i-1], dt = row.time - previous.time;
+    if (!(dt > 0)) throw new RangeError('Sample times must be strictly increasing');
+    area += dt * (previous.service + row.service) / 2;
+    admissibleDuration += dt * admissibleIntervalFraction(previous, row);
   }
-  return {
-    nadir,
-    mean: sum / rows.length,
-    finalService: rows.at(-1).service,
-    minMargin,
-    viableFraction: viableCount / rows.length
-  };
+  const horizon = rows.at(-1).time - rows[0].time;
+  return { nadir, mean: horizon > 0 ? area / horizon : rows[0].service,
+    finalService: rows.at(-1).service, minMargin,
+    viableFraction: horizon > 0 ? admissibleDuration / horizon :
+      Number(constraintMargins(rows[0]).every(x => x >= 0)) };
 }
 
 function css(name, fallback) {

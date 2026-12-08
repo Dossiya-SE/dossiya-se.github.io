@@ -27,11 +27,11 @@
     {
       "id": "THESIS-03",
       "domain": "Thesis",
-      "kind": "reported data analysis and derived necessary bounds",
+      "kind": "historical reported analysis and derived necessary bounds",
       "label": "Electrified transportation",
       "metric": "24.47 million measurements",
       "result": "Analyzed 18 charging experiments; derived necessary interval-energy bounds for idealized pooled charging using 35,313 qualified sessions at 12 sites.",
-      "boundary": "Necessary bounds are not sufficient for connected-system feasibility; synchronized field validation remains open.",
+      "boundary": "Historical reported analysis; independent reproduction remains open. Necessary bounds are not sufficient for connected-system feasibility; synchronized field validation remains open.",
       "source": "Public academic profile, selected research and computational evidence"
     },
     {
