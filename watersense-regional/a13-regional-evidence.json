@@ -1,0 +1,99 @@
+{
+  "version": "A13-0.1",
+  "qualified_on": "2026-12-13",
+  "purpose": "Published regional context only; no site-level parameter assignment.",
+  "sources": {
+    "groundwater": {
+      "agency": "Ministry of Jal Shakti / CGWB",
+      "title": "Findings of Dynamic Groundwater Resources Assessment",
+      "publication_date": "2025-12-18",
+      "observation_year": 2025,
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206073&lang=1&reg=3",
+      "locator": "Annexure I, Karnataka row 11, Delhi row 32, Grand Total",
+      "status": "published summary transcribed; not raw assessment units"
+    },
+    "groundwater_crosscheck": {
+      "agency": "Ministry of Jal Shakti",
+      "publication_date": "2026-02-05",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2223850&lang=1&reg=3",
+      "locator": "Annexure II; rounded volumes"
+    },
+    "wells": {
+      "agency": "Ministry of Jal Shakti / CGWB",
+      "publication_date": "2025-12-01",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197166&lang=1&reg=3",
+      "locator": "Paragraph on three Karnataka districts"
+    },
+    "schedule": {
+      "agency": "Meyer et al.",
+      "publication_date": "2023-09-20",
+      "url": "https://doi.org/10.1016/j.scitotenv.2023.164393",
+      "locator": "Abstract; study-level statistics"
+    },
+    "schedule_archive": {
+      "url": "https://doi.org/10.5683/SP3/QA0YQM",
+      "api": "https://borealisdata.ca/api/datasets/:persistentId/?persistentId=doi:10.5683/SP3/QA0YQM",
+      "status": "not acquired; DOI/API retrieval unavailable"
+    },
+    "boundaries": {
+      "agency": "Geological Survey of India (catalog attribution), National Water Informatics Centre",
+      "revision": "2025-05-05",
+      "url": "https://nwdp.nwic.gov.in/dataset/district-boundary",
+      "download": "https://nwdp.nwic.gov.in/dataset/6c1af675-1dec-4927-882c-c1ba9d73f76b/resource/8d9aa2e9-9806-4f26-a4ac-48ba21e9b96d/download/district_nwic_geojson.zip",
+      "catalog_count": 733,
+      "status": "not acquired; no geometry or licence independently qualified"
+    }
+  },
+  "groundwater": {
+    "India": {
+      "scale": "national",
+      "recharge_bcm": 448.52,
+      "extractable_bcm": 407.75,
+      "extraction_bcm": 247.22,
+      "stage_pct": 60.63
+    },
+    "Karnataka": {
+      "scale": "state",
+      "recharge_bcm": 19.27,
+      "extractable_bcm": 17.41,
+      "extraction_bcm": 11.58,
+      "stage_pct": 66.49
+    },
+    "Delhi": {
+      "scale": "NCT / union territory",
+      "recharge_bcm": 0.38,
+      "extractable_bcm": 0.35,
+      "extraction_bcm": 0.32,
+      "stage_pct": 92.1
+    }
+  },
+  "well_monitoring": {
+    "area": "Bengaluru Urban, Chikkaballapura and Kolar districts combined",
+    "period": "November 2024",
+    "comparison": "Mean of November observations 2014–2023",
+    "wells_with_rise": 33,
+    "wells_monitored": 43,
+    "reported_pct": 76.7
+  },
+  "historical_schedule": {
+    "scope": "Bengaluru and Delhi combined",
+    "publication_year": 2023,
+    "count": 3278,
+    "min_hours_week": 0.5,
+    "max_hours_week": 168,
+    "delhi_relative_continuity_increase_pct": 45,
+    "bengaluru_relative_storage_burden": 4,
+    "status": "publication summary only; no raw schedule imported"
+  },
+  "city_to_context": {
+    "Bengaluru": "Karnataka",
+    "Delhi": "Delhi"
+  },
+  "limitations": [
+    "No state-to-building inference.",
+    "No groundwater stage assigned to unqualified local regions.",
+    "No verified district polygons, no raw supply schedules.",
+    "Published stage percentages use unrounded source calculations; rounded BCM columns are retained as published.",
+    "Regional context does not alter supply, demand, leakage, costs or decision rules."
+  ]
+}
