@@ -11,7 +11,7 @@ This page establishes a publication object for a future validated coupled model.
 
 ## Intended relation
 
-\[
+$$
 \mathcal G_{P,T}
 \rightarrow
 F_{\mathcal G}
@@ -21,6 +21,6 @@ Y(t)
 \mathcal V
 \rightarrow
 u^\star.
-\]
+$$
 
 Numerical implementation, parameter inference, and validation remain external to Liquid/Jekyll.

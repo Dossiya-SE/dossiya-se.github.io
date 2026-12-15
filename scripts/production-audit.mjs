@@ -88,6 +88,9 @@ const homeMarkers = [
 ];
 const home = await fetchUntilMarkers('/', homeMarkers, 'homepage');
 rejectMixedContent(home.text, 'homepage');
+const publication = await fetchUntilMarkers('/research/', ['data-workflow="Research publication workflow"','Python computes','Structured files preserve','Jekyll organizes','TypeScript visualizes'], 'publication workflow');
+if (publication.text.includes('\\boxed{')) throw new Error('Research workflow still exposes raw TeX.');
+await fetchUntilMarkers('/research/figures/fig-viability-004/', ['data-workflow="Figure provenance"'], 'figure provenance workflow');
 const methods = await fetchUntilMarkers('/methods.html', ['assets/portfolio-v2-hero.svg','assets/portfolio-v2-method.svg','assets/dynamics-v1.css','assets/research-dynamics.js','id="ptMechanismCanvas"','data-derivation-console','Current system boundary','Power ↔ Transportation','mathjax@3.2.2'], 'research methods');
 rejectMixedContent(methods.text,'research methods');
 const evidencePage = await fetchUntilMarkers('/research-evidence.html',['data-evidence-id="THESIS-01"','data-evidence-id="THESIS-03"','data-evidence-id="LEAD-02"','0.877°C'],'detailed research evidence');

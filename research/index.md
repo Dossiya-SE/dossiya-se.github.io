@@ -29,16 +29,11 @@ Transformer thermal inertia, EV charging demand, temperature-dependent constrain
 
 ## System boundary
 
-\[
-\boxed{
-\text{Python computes}
-\rightarrow
-\text{structured files preserve}
-\rightarrow
-\text{Jekyll organizes}
-\rightarrow
-\text{TypeScript visualizes}
-}
-\]
+<ol class="publication-workflow" data-workflow="Research publication workflow" aria-label="Research publication workflow">
+  <li><strong>Python computes</strong><span>Scientific computation</span></li>
+  <li><strong>Structured files preserve</strong><span>Data and evidence</span></li>
+  <li><strong>Jekyll organizes</strong><span>Research publication</span></li>
+  <li><strong>TypeScript visualizes</strong><span>Interactive presentation</span></li>
+</ol>
 
-The Jekyll layer publishes research objects. It does not replace simulation, inference, optimization, or scientific verification.
+Jekyll publishes research objects. Simulation, inference, optimization, and verification remain in the scientific computation layer.
