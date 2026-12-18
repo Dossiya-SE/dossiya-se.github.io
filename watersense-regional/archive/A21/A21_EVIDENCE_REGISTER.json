@@ -1,0 +1,382 @@
+{
+  "date": "2026-12-18",
+  "id": "A21-provisional",
+  "status": "A21.1 partial closure; A18 recovered; synchronization pending",
+  "sources": {
+    "register": "[private archive reference]",
+    "master": "[private archive reference]",
+    "a19": "[private archive reference]",
+    "a20": "[private archive reference]",
+    "github": "https://github.com/Dossiya-SE/dossiya-se.github.io/tree/main/watersense-regional",
+    "a03e01": "[private archive reference]",
+    "atlas": "[private archive reference]",
+    "a18": "https://github.com/Dossiya-SE/dossiya-se.github.io/commit/71be7b87e636d7b1f56a2a36c79c0dbf3e240230"
+  },
+  "scope_limit": "Direct project folder, A19/A20 and A03-E01 listings, main repository recursive tree, register, master excerpt and A20 HTML inspected. No complete nested archive or byte parity audit. A21 not found in inspected locations. A21.1: A19 and A20 HTML source reviewed; A18 embedded dashboard and commit file confirmed. Nested traversal exceeded tool-call limit; no complete parity or runtime verification.",
+  "investigations": [
+    {
+      "id": "A01",
+      "disposition": "archived synthetic reproduction",
+      "source": "register"
+    },
+    {
+      "id": "A02",
+      "disposition": "archived corrected regression",
+      "source": "register"
+    },
+    {
+      "id": "A03",
+      "disposition": "desk review; empirical novelty pending",
+      "source": "register"
+    },
+    {
+      "id": "A03-E01",
+      "disposition": "metadata and intake; raw data blocked",
+      "source": "a03e01"
+    },
+    {
+      "id": "A04",
+      "disposition": "bounded design trade study",
+      "source": "register"
+    },
+    {
+      "id": "A05",
+      "disposition": "synthetic comparison; no incremental discrimination",
+      "source": "register"
+    },
+    {
+      "id": "A06",
+      "disposition": "business hypotheses",
+      "source": "register"
+    },
+    {
+      "id": "A07",
+      "disposition": "conditional interval verification",
+      "source": "register"
+    },
+    {
+      "id": "A08",
+      "disposition": "proposed learning protocol",
+      "source": "register"
+    },
+    {
+      "id": "A09",
+      "disposition": "commercial sensitivity",
+      "source": "register"
+    },
+    {
+      "id": "S01\u2013S06",
+      "disposition": "conditional simulation",
+      "source": "register"
+    },
+    {
+      "id": "A10",
+      "disposition": "synthetic diagnostic benchmark",
+      "source": "register"
+    },
+    {
+      "id": "A11",
+      "disposition": "storage balance demonstrator",
+      "source": "register"
+    },
+    {
+      "id": "A12",
+      "disposition": "GIS structural preview",
+      "source": "register"
+    },
+    {
+      "id": "A13",
+      "disposition": "published context",
+      "source": "register"
+    },
+    {
+      "id": "A13.1",
+      "disposition": "raw acquisition blocked",
+      "source": "register"
+    },
+    {
+      "id": "A14",
+      "disposition": "finite candidate Pareto comparison",
+      "source": "register"
+    },
+    {
+      "id": "A15",
+      "disposition": "conditional lifecycle calculations; full LCA unaccepted",
+      "source": "register"
+    },
+    {
+      "id": "A16",
+      "disposition": "provisional implementation",
+      "source": "register"
+    },
+    {
+      "id": "A17",
+      "disposition": "static checks; full regression pending",
+      "source": "register"
+    },
+    {
+      "id": "A18",
+      "disposition": "visual redesign recovered in A19/A20; preserve; runtime unverified",
+      "source": "a18"
+    },
+    {
+      "id": "A19",
+      "disposition": "HTML source inspected; integrated workspace functions present; runtime and numerical verification pending",
+      "source": "a19"
+    },
+    {
+      "id": "A20",
+      "disposition": "HTML source inspected; sustainability and learning functions present; runtime, inventory and learning validation pending",
+      "source": "a20"
+    }
+  ],
+  "modules": [
+    {
+      "id": "L01",
+      "name": "Regional intelligence",
+      "prior": "A03/A12/A13",
+      "reusable": "Published context and GIS preview",
+      "gap": "Site inputs; raw geography blocked",
+      "action": "Reuse; qualify only target-site inputs",
+      "deliverables": "D03",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "Human-centred research",
+      "prior": "A04/A08",
+      "reusable": "Proposed requirements and learning protocol",
+      "gap": "No stakeholder validation",
+      "action": "Reuse; label proposed needs",
+      "deliverables": "D08",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "Existing solutions",
+      "prior": "A03/A05",
+      "reusable": "Competitor and synthetic comparator review",
+      "gap": "Service-equivalent comparison",
+      "action": "Extend only comparator-specific gaps",
+      "deliverables": "D03",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "Physical science",
+      "prior": "S01\u2013S06/A11",
+      "reusable": "Storage balance and simulated scenarios",
+      "gap": "Integrated regression and site calibration",
+      "action": "Reuse equations; test integration",
+      "deliverables": "D04",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "Empirical data science",
+      "prior": "A01/A02/A03-E01/A13.1",
+      "reusable": "Synthetic tests; raw acquisition attempts",
+      "gap": "Raw archives and independent labels",
+      "action": "Defer if inaccessible; no repeated failed route",
+      "deliverables": "D04",
+      "status": "blocked",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "Engineering design",
+      "prior": "A04/A14/master",
+      "reusable": "60 configurations; modular product concept",
+      "gap": "Interface specifications and qualified costs",
+      "action": "Complete missing specification only",
+      "deliverables": "D02",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L07",
+      "name": "Intelligent diagnosis",
+      "prior": "A07/A10",
+      "reusable": "Admissible states and sequential evidence benchmark",
+      "gap": "Field labels and calibrated bounds",
+      "action": "Reuse; test integration only",
+      "deliverables": "D04",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master"
+      ]
+    },
+    {
+      "id": "L08",
+      "name": "Environmental sustainability",
+      "prior": "A05/A15/A20",
+      "reusable": "Sensitivity and conditional annual calculator",
+      "gap": "Service-equivalent lifecycle inventory",
+      "action": "Qualify inputs and calculate bounded comparison",
+      "deliverables": "D05",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master",
+        "a20"
+      ]
+    },
+    {
+      "id": "L09",
+      "name": "Circular economy",
+      "prior": "master/A20",
+      "reusable": "Reuse and repair commitments",
+      "gap": "Quantified material inventory and reuse scenarios",
+      "action": "Add bounded material comparison",
+      "deliverables": "D06",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master",
+        "a20"
+      ]
+    },
+    {
+      "id": "L10",
+      "name": "Economic sustainability",
+      "prior": "A06/A09/A15/A20",
+      "reusable": "Commercial sensitivity and calculator",
+      "gap": "Qualified costs, lifetime and affordability",
+      "action": "Extend missing lifecycle inputs",
+      "deliverables": "D07",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master",
+        "a20"
+      ]
+    },
+    {
+      "id": "L11",
+      "name": "Implementation and learning",
+      "prior": "A08/A16/A19/A20",
+      "reusable": "Provisional implementation and formative learning",
+      "gap": "Professional review and independent learning unverified",
+      "action": "Reuse; specify pilot and replication plan",
+      "deliverables": "D08",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master",
+        "a20"
+      ]
+    },
+    {
+      "id": "L12",
+      "name": "Scientific verification",
+      "prior": "A01/A02/A10/A17/A19/A20",
+      "reusable": "Historical tests and integrated workspace",
+      "gap": "Browser regression, release parity, claim audit",
+      "action": "Test current release only",
+      "deliverables": "D04/D09/D11",
+      "status": "conditional",
+      "sources": [
+        "register",
+        "master",
+        "a20"
+      ]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "D01",
+      "name": "Application",
+      "existing": "Existing Dec 15 master",
+      "remaining": "Final claim and compliance edit"
+    },
+    {
+      "id": "D02",
+      "name": "Product specification",
+      "existing": "Existing modular concept",
+      "remaining": "Interfaces, requirements and qualified bill of materials"
+    },
+    {
+      "id": "D03",
+      "name": "Regional and competitor assessment",
+      "existing": "A03/A13",
+      "remaining": "Focused service-equivalent comparison"
+    },
+    {
+      "id": "D04",
+      "name": "Scientific verification",
+      "existing": "A01\u2013A14",
+      "remaining": "Integrated regression; empirical caveats"
+    },
+    {
+      "id": "D05",
+      "name": "Environmental assessment",
+      "existing": "A05/A15/A20",
+      "remaining": "Bounded lifecycle comparison"
+    },
+    {
+      "id": "D06",
+      "name": "Circular economy",
+      "existing": "Master design commitments",
+      "remaining": "Material and reuse scenarios"
+    },
+    {
+      "id": "D07",
+      "name": "Lifecycle economics",
+      "existing": "A09/A20",
+      "remaining": "Qualified costs and sensitivity"
+    },
+    {
+      "id": "D08",
+      "name": "Implementation and scalability",
+      "existing": "A08/A16/A20",
+      "remaining": "Pilot, responsibilities and replication"
+    },
+    {
+      "id": "D09",
+      "name": "Online laboratory",
+      "existing": "GitHub and A19/A20",
+      "remaining": "Verify deployment and browser functionality"
+    },
+    {
+      "id": "D10",
+      "name": "Visual atlas",
+      "existing": "Existing atlas folder",
+      "remaining": "Reuse; verify final figure claims"
+    },
+    {
+      "id": "D11",
+      "name": "Claim\u2013evidence matrix",
+      "existing": "Existing register and A21 matrix",
+      "remaining": "Final claim-level audit"
+    },
+    {
+      "id": "D12",
+      "name": "Compliance checklist",
+      "existing": "Five working criteria",
+      "remaining": "Confirm official portal and attachments"
+    }
+  ]
+}
