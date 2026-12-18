@@ -1,0 +1,111 @@
+{
+  "scope": "Document-based gap audit only",
+  "deadline": "2026-12-29",
+  "counts": {
+    "Verified": 0,
+    "Conditional": 8,
+    "Pending": 3,
+    "Blocked": 1,
+    "Failed": 0
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "requirement": "Problem and root causes",
+      "status": "Conditional",
+      "evidence": "A03/A13",
+      "next_action": "Confirm building-level conditions"
+    },
+    {
+      "id": "G02",
+      "requirement": "Human needs",
+      "status": "Pending",
+      "evidence": "A04/A08",
+      "next_action": "Obtain stakeholder evidence"
+    },
+    {
+      "id": "G03",
+      "requirement": "Existing solutions",
+      "status": "Conditional",
+      "evidence": "A03/A05",
+      "next_action": "Compare equivalent services and current technologies"
+    },
+    {
+      "id": "G04",
+      "requirement": "Innovation",
+      "status": "Conditional",
+      "evidence": "A07/A10",
+      "next_action": "Test incremental value against simpler alternatives"
+    },
+    {
+      "id": "G05",
+      "requirement": "Computational verification",
+      "status": "Conditional",
+      "evidence": "A02/A07/A10/A14",
+      "next_action": "Run integrated regression"
+    },
+    {
+      "id": "G06",
+      "requirement": "Empirical evidence",
+      "status": "Blocked",
+      "evidence": "A03-E01/A13.1",
+      "next_action": "Acquire and qualify original archives"
+    },
+    {
+      "id": "G07",
+      "requirement": "Environmental sustainability",
+      "status": "Conditional",
+      "evidence": "A05/A15/A20",
+      "next_action": "Complete comparable lifecycle inventory"
+    },
+    {
+      "id": "G08",
+      "requirement": "Circularity",
+      "status": "Pending",
+      "evidence": "WaterSense ONE proposal",
+      "next_action": "Quantify reuse, repair and replacement scenarios"
+    },
+    {
+      "id": "G09",
+      "requirement": "Economics",
+      "status": "Conditional",
+      "evidence": "A09/A20",
+      "next_action": "Qualify costs and affordability"
+    },
+    {
+      "id": "G10",
+      "requirement": "Implementation and learning",
+      "status": "Pending",
+      "evidence": "A08/A16/A20",
+      "next_action": "Professional review and independent assessment"
+    },
+    {
+      "id": "G11",
+      "requirement": "Scalability",
+      "status": "Conditional",
+      "evidence": "A11/A13",
+      "next_action": "Evaluate replication under regional constraints"
+    },
+    {
+      "id": "G12",
+      "requirement": "Traceability",
+      "status": "Conditional",
+      "evidence": "Dec 14 register",
+      "next_action": "Reconcile latest GitHub and Drive versions"
+    }
+  ],
+  "checks_passed": 5,
+  "release_authorized": false,
+  "sources": [
+    "https://futurepioneersaward.com/who-can-apply/",
+    "https://futurepioneersaward.com/about/",
+    "[private archive reference]",
+    "[private archive reference]"
+  ],
+  "limitations": [
+    "No raw empirical data processed",
+    "No integrated software regression",
+    "No external files modified",
+    "No independent field validation"
+  ]
+}
