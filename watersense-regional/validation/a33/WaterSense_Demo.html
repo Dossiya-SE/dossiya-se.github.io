@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>WaterSense ONE | The rooftop tank</title>
+<style>body{margin:auto;max-width:810px;padding:5vw;color:#173c43;background:#f7f7f1;font:17px/1.55 system-ui}header{border-bottom:2px solid #1b675d;padding-bottom:16px;letter-spacing:1px;font-size:14px}h1,h2{font:normal 36px Georgia}h2{font-size:25px}section{padding:20px;background:white;border-left:4px solid #197563;margin:18px 0}button{font:inherit;padding:10px 18px;background:#135c53;color:white;border:none;cursor:pointer;margin:5px 5px 5px 0}small{display:block;color:#485e60}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:6px;border-bottom:1px solid #ccd9d7}td:first-child,th:first-child{text-align:left}article{overflow:auto}input{width:95%}b{color:#06594f}footer{margin-top:35px;border-top:1px solid;padding-top:16px}</style>
+<header>WATERSENSE ONE　 /　 SYNTHETIC BUILDING STUDY</header>
+<h1>Where did the water go?</h1>
+<p>A meter records 100 litres entering a building in one hour. Before ordering a repair, the manager needs to know how much went into storage and how much residents used.</p>
+<div id=story aria-live=polite></div><footer><small>Offline review · A23 diagnostic rules and A32 cost model. All readings, inspections, prices and delays are hypothetical. No live sensors or controls.</small><button onclick="step=0;show()">Restart</button></footer>
+<script>
+const capacity=300;
+function bounds(x,e,min,max){return [Math.max(min,x-e),Math.min(max,x+e)];}
+function decide(o,e){const i=bounds(o.i,e,0,Infinity),s=o.s===null?[-capacity,capacity]:bounds(o.s,e,-capacity,capacity),u=o.u===null?[0,Infinity]:bounds(o.u,e,0,Infinity);if([i,s,u].some(a=>a[0]>a[1]))return {state:'inconsistent',lo:null,hi:null};const lo=i[0]-s[1]-u[1],hi=i[1]-s[0]-u[0];return {state:hi<0?'inconsistent':lo>0?'positive':hi===0?'none':'abstain',lo,hi};}
+function policies(o,e,b,t){const raw={i:o.i,s:null,u:null};let a={...raw},cost=0,d=decide(a,e);if(d.state==='abstain'&&b>=1){a.s=o.s;cost=1;d=decide(a,e);}if(d.state==='abstain'&&b>=4){a.u=o.u;cost=4;d=decide(a,e);}return [{state:o.i>t?'positive':'none',cost:0,o:raw},{...decide(o,e),cost:4,o},{...d,cost,o:a}];}
+
+const $=id=>document.getElementById(id), tabs=['Overview','Regional atlas','Infrastructure','Diagnostics','Design lab','Simulation','Sustainability','Decision report'],names=['Existing','Direct repair','WaterSense + repair','Redesign'],spec={
+'Building and supply':{d:['Demand · L/h',40,1,100000],q:['Inlet capacity · L/h',100,1,100000],v:['Tank · L',300,1,1e6],extra:['Redesign extra storage · L',300,0,1e6],start:['Outage start · hour',48,0,167],hours:['Outage duration · h',0,0,168],manual:['Direct repair delay · h',0,0,168],smart:['Assisted delay · h',0,0,168]},
+'Pipe and power':{L:['Pipe length · m',30,1,10000],D:['Internal diameter · mm',20,5,500],z:['Static lift · m',15,0,500],eta:['Pump efficiency · %',55,1,100],sun:['Peak sun · h/day',5,0.1,24],pr:['PV yield factor · %',75,1,100],power:['Monitor · W',.5,0,500],grid:['Grid kg CO₂e/kWh',.7,0,5]},
+'Finance and service':{weeks:['Comparable weeks/year',10,1,52],years:['Horizon · years',5,1,50],rate:['Real discount · %',8,0,100],water:['Water · ₹/m³',30,0,10000],energy:['Power · ₹/kWh',8,0,1000],budget:['Capital ceiling · ₹',5000,0,1e8],homes:['Households',10,1,1e6],income:['Monthly income/home · ₹',15000,1,1e8]},
+'Intervention inventory · direct repair / assisted / redesign':Object.fromEntries(['Capital ₹','Annual upkeep ₹','Embodied kg CO₂e','Material kg','Reused kg','Useful life yr'].flatMap((n,j)=>names.slice(1).map((a,i)=>['x'+j+i,[a+' · '+n,[[500,1000,2500],[100,200,150],[1,4,12],[.3,1,10],[0,.1,2],[5,5,10]][j][i],j===5?1:0,1e8]]))),
+'Uncertainty and field review':{err:['Demand spread ± %',10,0,90],price:['Water price spread ± %',20,0,100],prior:['Prior loss mean · L',0,-1e5,1e5],sd:['Prior SD · L',100,.01,1e5],noise:['Residual SD · L',5,.01,1e5],tol:['Holdout RMSE limit · L',10,0,1e5]}}
+const fields=Object.assign({},...Object.values(spec)),defaults=Object.fromEntries(Object.entries(fields).map(([k,a])=>[k,a[1]]))
+let p={...defaults},tab=0,city=0,raw='',field=null,archive
+const fmt=x=>typeof x=='number'?x.toLocaleString('en-US',{maximumFractionDigits:3}):x
+function table(head,rows){return '<article><table><thead><tr>'+head.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(a=>'<td>'+fmt(a)+'</td>').join('')+'</tr>').join('')+'</tbody></table></article>'}
+function pipe(a){let D=a.D/1000,u=a.q/3.6e6/(Math.PI*D*D/4),Re=u*D/1e-6,f=Re<2300?64/Re:.3164/Re**.25,h=f*a.L/D*u*u/19.62,H=a.z+h,k=9.81*H/(3600*a.eta/100);return {u,Re,f,h,H,k,W:k*a.q}}
+function run(a,i,trace=false){
+let cap=a.v+(i===3?a.extra:0),s=cap,loss=0,served=0,inlet=0,ok=0,rec=null,series=[],end=a.start+a.hours,delay=[Infinity,a.manual,a.smart,0][i]
+for(let t=0;t<168;t++){
+let off=t>=a.start&&t<end,q=off?0:t<delay?a.q:Math.min(a.q,cap-s+a.d),y=Math.min(a.d,s+q),w=Math.max(0,s+q-y-cap)
+s=Math.min(cap,s+q-y);inlet+=q;served+=y;loss+=w;if(y>=a.d-1e-8)ok++
+if(a.hours&&t>=end&&rec===null&&s>=cap-1e-8&&y>=a.d-1e-8)rec=t+1-end
+if(trace)series.push({hour:t,inlet:q,served:y,overflow:w,stock:s})
+}
+let get=j=>i?a['x'+j+(i-1)]:0,C=get(0),n=a.years,r=a.rate/100,A=r?(1-(1+r)**-n)/r:n,count=i?Math.ceil(n/get(5)):0,K=C
+for(let j=1;j<count;j++)K+=C/(1+r)**(j*get(5))
+let m=inlet*a.weeks/1000,E=m*pipe(a).k+(i===2?a.power*8.76:0),O=m*a.water+E*a.energy+get(1),cost=K+A*O,carbon=n*E*a.grid+get(2)*count,eligible=ok===168&&Math.abs(s-cap)<1e-6&&C<=a.budget
+return {name:names[i],cap,loss,inlet,served,unmet:Math.max(0,168*a.d-served),s,ok,rec,series,balance:cap+inlet-served-loss-s,m,E,C,O,cost,carbon,eligible,count,mass:get(3)*count,reuse:get(4)*count,burden:100*(cost/A)/(12*a.homes*a.income)}}
+function solve(a){let b=names.map((_,i)=>run(a,i,true)),good=b.filter(x=>x.eligible),keys=['loss','E','cost','carbon'],front=good.filter(x=>!good.some(y=>keys.every(k=>y[k]<=x[k])&&keys.some(k=>y[k]<x[k])));return {b,front,best:good.sort((x,y)=>x.cost-y.cost)[0]}}
+
+let step=0
+function show(){
+let x=policies({i:100,s:0,u:40},5,[0,1,4,4][step],0)[2]
+let msg=['The inlet alone cannot establish a loss. The tank could be filling.','The full 300 L tank shows no change in storage. Household use is still unknown.','Residents used 40 L. With ±5 L per reading and no other inflow, the balance indicates '+x.lo+'–'+x.hi+' L of loss. Both leakage and overflow remain possible.','An independent inspection in this simulation confirms overflow. Compare a direct fix with monitoring and a larger tank.'][step]
+$('story').innerHTML='<section><small>STEP '+(step+1)+' / 4　 ·　 '+x.cost+' of 4 added observation units</small><h2>'+['Check the meter','Check the tank','Check legitimate use','Compare interventions'][step]+'</h2>'+msg+'<p><b>'+(x.state==='abstain'?'Insufficient evidence':step===2?'Loss indicated · cause unresolved':'Overflow confirmed in simulation')+'</b></p>'+(step<3?'<button onclick="step++;show()">'+['Read tank level','Read independent use meter','Simulate inspection'][step]+'</button>':'The sequential and fixed methods both used four observation units here. Neither saved measurement cost.')+'</section>'
+if(step===3){$('story').innerHTML+='<label>Direct repair delay per incident · <b id=hours></b><input aria-label="Direct repair delay in hours" type=range min=0 max=24 value=0 oninput="compare(+this.value)"></label><small>Assisted repair and redesign act immediately. Try 14 and 15 hours. The slider tests an assumption about response time.</small><div id=out></div>';compare(0)}}
+function compare(manual){
+let {b,best}=solve({...p,manual}),diff=b[1].cost-b[2].cost
+$('hours').textContent=manual+' h'
+$('out').innerHTML=table(['Option','Lost L/week','5-year ₹'],b.map(x=>[x.name,x.loss,x.cost.toFixed(2)]))+'<h2>Lowest eligible cost · '+best.name+'</h2><p>Assistance costs ₹'+Math.abs(diff).toFixed(2)+(diff<0?' more':' less')+' than direct repair. All options serve 6,720 L/week and restore their starting reserves. The redesign starts with twice the storage.</p><small>Ten identical incident weeks per year, 60 L/h overflow, ₹30/m³, ₹8/kWh, 8% real discount. Assisted repair adds ₹500 upfront, ₹100/year upkeep and 0.5 W year-round. Differences use unrounded costs. Full environmental and service performance requires site evidence.</small><p><b>What would change your decision?</b> Check actual fault frequency, time to stop discharge and local repair quotes before investing.</p>'}
+show()
+</script></html>
