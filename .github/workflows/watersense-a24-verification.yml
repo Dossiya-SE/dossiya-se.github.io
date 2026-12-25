@@ -1,0 +1,35 @@
+name: WaterSense A24 engineering verification
+on:
+  pull_request:
+    paths:
+      - watersense-regional/index.html
+      - _engineering/watersense-a24/**
+      - .github/workflows/watersense-a24-verification.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify exact candidate build, engine and browser
+        run: bash _engineering/watersense-a24/run_checks.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watersense-a24-verification
+          path: _engineering/watersense-a24/results/
