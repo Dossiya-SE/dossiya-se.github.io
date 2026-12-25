@@ -1,7 +1,7 @@
-# WS1-A33-VP-001 • Proposed v1.1 addendum
-25 December 2026 | Review draft | No physical trials conducted
+# WS1-A33-VP-001 • Working protocol v1.1
+25 December 2026 | Conditionally approved for planning | No physical trials conducted
 
-The source protocol is archived in the A33 Drive kit. conditions.tsv extracts its test matrix and gates. These clarifications are proposals for pre-registration. No approval, calibration or validation is implied.
+The source protocol is archived in the A33 Drive kit. conditions.tsv extracts its test matrix and gates. See [G1 reference instrument qualification](G1.md) for measurement rules and the proposed analysis plan. All gates remain open. No instrument release, calibration or validation is implied.
 
 ## Before G1 and G2
 Record instrument uncertainty, calibration range, timing drift, reference independence, rig review and named signatories. The proposed 0.2–2.0 m³/h range excludes the A32 duty point of 0.1 m³/h. Add a separate qualified 100 L/h check if supported by the instruments. Otherwise exclude claims about that point. A32 uses 60 L/h overflow at 100 L/h inlet. Do not equate it with the 0–15% leakage arm. Specify overflow separately.
