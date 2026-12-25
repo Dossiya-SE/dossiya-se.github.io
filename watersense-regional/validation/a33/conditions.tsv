@@ -1,0 +1,22 @@
+T01	Steady demand	None
+T02	Low demand	None
+T03	High demand	None
+T04	Steady demand	Small leakage
+T05	Steady demand	Large leakage
+T06	Variable demand	Small leakage
+T07	Variable demand	Overflow
+T08	Normal operation	Sensor bias
+T09	Normal operation	Sensor dropout
+T10	Normal operation	Communication interruption
+T11	Pump operation	Pump efficiency degradation
+T12	Supply interruption	Service disruption
+G1	Reference instruments qualified	Calibration records
+G2	Test rig commissioned safely	Commissioning report
+G3	Water-balance model evaluated	Experimental residual analysis
+G4	Hydraulic model evaluated	Pressure and flow comparison
+G5	Diagnostics evaluated	Independent confusion matrix
+G6	Adaptive sensing evaluated	Measurement-efficiency comparison
+G7	Intervention strategies compared	Controlled comparative study
+G8	Economic model updated	Documented cost and sensitivity analysis
+G9	Uncertainty assessed	Empirical coverage analysis
+G10	Field pilot completed	Field validation report
