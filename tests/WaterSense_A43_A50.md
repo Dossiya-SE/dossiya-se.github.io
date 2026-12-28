@@ -99,6 +99,7 @@ Let b denote the current probability distribution over faults, B the remaining b
 ```text
 V(b,B,h):
     if essential service at risk, return ESCALATE
+    if no feasible intervention or referral exists, return ESCALATE
     best = R(b,B), action = best feasible intervention
     if h == 0, return best and action
     for each feasible measurement m with acquisition cost c <= B
@@ -106,8 +107,12 @@ V(b,B,h):
         predict outcomes y from registered prior and observation likelihood
         for each outcome with positive probability
             update belief by Bayes rule, including state changes during delay
+            remaining = B - c - incremental cash spent during delay for y
+            if remaining < 0, reject m
+            future[y] = V(updated belief, remaining, h-1)
+            if future[y] requires escalation, reject m
         score = c + expected incremental delay loss
-                + sum_y P(y) * V(updated belief, B-c, h-1).cost
+                + sum over positive probability outcomes of P(y) * future[y].cost
         if score improves best beyond numerical tolerance
             best = score, action = measure m
     return best and action
