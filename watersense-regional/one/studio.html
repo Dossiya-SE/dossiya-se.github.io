@@ -19,6 +19,10 @@
 <section class="center"><div class="card"><div class="line"><h2 id="diagramTitle">Rooftop tank</h2><button id="motion">Enable flow motion</button></div>
 <div id="picture"></div>
 <div id="scrub" hidden><label>Review hour <output id="tick"></output><input type="range" id="hour" min="1" max="24" value="1"></label></div>
+<div id="inspector" hidden>
+<label>Inspect component <select id="part"><option>Tank</option><option>Inlet</option><option>Residents</option><option>Losses</option></select></label>
+<p id="reading" role="status"></p>
+</div>
 <div id="summary"></div></div>
 <div class="card" id="chart"></div></section>
 <section><div class="card" id="decision" aria-live="polite"></div>
