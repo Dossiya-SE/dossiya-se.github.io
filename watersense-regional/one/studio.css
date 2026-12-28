@@ -51,3 +51,8 @@ aside{border-top:4px solid var(--water)}
 #inspector{margin:16px 0;padding:14px;background:#EAF8FF;border-left:4px solid #007C83;border-radius:6px}
 #inspector select{margin:4px 0}
 #reading{font-size:15px;margin:6px 0 0}
+#handoff{border-left:4px solid var(--teal);padding:12px 16px;background:white;margin-bottom:20px}
+#handoff p{margin:4px 0}
+#tools a{display:block;padding:8px 0}
+nav{flex-wrap:wrap}
+@media(max-width:390px){nav a{font-size:12px;padding:9px 3px}}

@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 root = Path(__file__).resolve().parents[1] / 'watersense-regional/one'
 with ZipFile(root/'offline.zip','w') as bundle:
-    for name in ('studio.html','studio.js','studio.css','index.html','model.js','one.css','demo.html','evidence.zip'):
+    for name in ('studio.html','studio.js','studio.css','index.html','evidence.html','one.css','demo.html','evidence.zip'):
         content = (root/name).read_bytes()
         if name.endswith('.html'):
             s=content.decode().replace('<a href="offline.zip" download>Offline ZIP ↓</a>', '<small>Offline copy</small>')

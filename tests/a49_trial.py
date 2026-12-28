@@ -14,11 +14,9 @@ with tempfile.TemporaryDirectory() as d,sync_playwright() as pw:
             t.set_default_timeout(3000)
             t.goto((folder/'index.html').as_uri())
             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            for anchor in ['lab','comparison','evidence']:
-                t.click('nav a[href="#'+anchor+'"]')
-                assert t.locator('#'+anchor).bounding_box()['y']>=t.locator('header').bounding_box()['height']-1
-            t.click('nav a[href="#lab"]')
-            t.click('a[href="studio.html#engineering"]')
+            assert t.locator('nav div a').all_text_contents()==['Investigate','Engineering','Evidence']
+            assert t.locator('main .btn').count()==1
+            t.click('nav a[href="studio.html#engineering"]')
             t.select_option('#part','Residents')
             t.locator('#hour').press('End')
             assert 'Hour 24' in t.inner_text('#reading') and 'Unmet' in t.inner_text('#reading')
