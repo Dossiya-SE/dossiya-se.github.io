@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Investigate a building water balance and compare sustainable repair strategies. Synthetic training lab.">
+<title>WaterSense ONE | Building laboratory</title>
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 28 34" width="24" aria-hidden="true"><path fill="#007C83" d="M14 0Q1 15 1 21a13 13 0 0 0 26 0Q27 15 14 0"/><path stroke="white" stroke-width="2" fill="none" d="M4 22q4-4 10 0t10 0M7 27q3-3 7 0t7 0"/></svg> WaterSense <strong>ONE</strong></a>
+<nav aria-label="Experience"><a href="#guided">Guided</a><a href="#engineering">Engineering</a><a href="#research">Research</a></nav>
+<div class="line"><a href="index.html#evidence">Portfolio</a><a href="offline.zip" download>Offline ZIP ↓</a></div></header>
+<main id="workspace" tabindex="-1">
+<div class="lead"><div><small>Building laboratory &nbsp; / &nbsp; Simulation only</small><h1 id="title">Trace a water loss</h1><p id="intro"></p></div>
+<div class="line"><label>Currency<select id="currency"><option>USD</option><option>INR</option></select></label>
+<label>Volumes<select id="unit"><option>L</option><option>m³</option></select></label><label>Rates<select id="rate"><option>L/h</option><option>L/min</option><option>m³/h</option></select></label></div></div>
+<noscript>JavaScript is required for local simulation. The portfolio contains a PDF of the reference case.</noscript>
+<div class="bar"><label>Exercise <select id="example"></select></label><button id="reset">Restore example</button><span id="status" role="status"></span></div>
+<div class="columns">
+<aside><small id="context"></small><form id="inputs"></form><p id="error" role="alert"></p></aside>
+<section class="center"><div class="card"><div class="line"><h2 id="diagramTitle">Rooftop tank</h2><button id="motion">Enable flow motion</button></div>
+<div id="picture"></div>
+<div id="scrub" hidden><label>Review hour <output id="tick"></output><input type="range" id="hour" min="1" max="24" value="1"></label></div>
+<div id="summary"></div></div>
+<div class="card" id="chart"></div></section>
+<section><div class="card" id="decision" aria-live="polite"></div>
+<div class="card" id="practice"></div></section>
+</div>
+<section class="card" id="analysis"></section>
+<section class="card" id="methods"></section>
+<section class="card"><h2>Scenario files</h2><p>Use anonymous values only. Files stay in this browser. Open a previously saved JSON scenario to restore inputs. CSV contains assumptions and results. Print to save a report.</p>
+<div class="line"><button id="json">Save inputs</button><label class="file">Open JSON<input id="upload" type="file" accept=".json"></label><button id="csv">Export CSV</button><button id="print">Print report</button></div></section>
+<footer>English · Training prototype · No live equipment or automatic controls. <a href="index.html#lab">Original sensing calculator</a> · <a href="../">Regional atlas</a> · <a href="evidence.zip">Evidence ZIP</a></footer>
+</main></body></html>
