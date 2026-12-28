@@ -22,7 +22,10 @@ with sync_playwright() as pw:
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
   check()
   assert t.is_disabled('#motion')
+  t.focus('#jumpDecision');t.keyboard.press('Enter')
+  assert t.evaluate("document.activeElement.matches('#decision h2')")
   t.click('#next');t.click('#next')
+  assert t.evaluate("document.activeElement.matches('#decision h2')")
   assert '45 L to 75 L' in t.inner_text('#chart')
   t.select_option('#fstage','3')
   assert 'valve' in t.inner_text('#decision')
@@ -38,6 +41,22 @@ with sync_playwright() as pw:
    check()
    if os.getenv('PREVIEW'):t.screenshot(path='/tmp/'+mode+str(width)+'.png')
    if mode=='engineering':
+    if width==1440:
+     n=t.evaluate("""()=>{
+       let n=0;
+       for(let fault=0;fault<5;fault++)for(let q of [0,30,100,1000])
+       for(let peak of [1,1.8,4])for(let duration of [0,8,24])for(let initial of [0,150,300]){
+         const rows=simulate({...values,fault,q,peak,duration,initial});
+         if(Math.abs(rows.reduce((s,r)=>s+r.used+r.unmet,0)-960)>1e-6)throw Error('demand');
+         for(const r of rows){
+           if(r.end<0||r.end>300.00001||Math.abs(r.inlet+r.level-r.used-r.lost-r.overflow-r.end)>1e-7)throw Error('stock');
+           n++
+         }
+       }
+       return n
+     }""")
+     assert n==12960
+     print(n,'hourly balances')
     t.select_option('#example','Interrupted supply')
     assert 'unmet' in t.inner_text('#decision')
     t.locator('#hour').press('End');assert '24 of 24' in t.inner_text('#tick')
@@ -61,6 +80,14 @@ with sync_playwright() as pw:
       ref=model.evaluate(q,max(h-l,0),d,w)
       assert max(abs(x-row[k]) for x,k in zip(ref,['water','load','energy','carbon','value']))<1e-8
      print(len(cases),'reference checks')
+    t.fill('#fmargin','0');t.fill('#fgain','12.461')
+    verdict=t.inner_text('#decision h2')
+    assert 'below INR 1' in verdict,verdict
+    t.select_option('#currency','USD')
+    assert t.inner_text('#decision h2')==verdict
+    t.select_option('#currency','INR')
+    t.fill('#flag','13')
+    assert 'later' in t.inner_text('#error') and t.is_disabled('#csv')
     t.select_option('#example','Limited budget')
     assert 'budget' in t.inner_text('#decision')
     for fmt in ['json','csv']:

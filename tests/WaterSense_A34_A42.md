@@ -32,3 +32,13 @@ Start at the portfolio. Guided mode handles observations. Engineering mode runs 
 Run python tests/studio_test.py with Python 3.11+, Playwright and Chromium. Set CHROME for a local executable. The test reads the Python comparator in the repository evidence ZIP. It checks 432 combinations at default financial and hydraulic inputs. It cannot validate hardware, field outcomes or accessibility conformance.
 
 Before recruitment, obtain permission and informed consent. Start with five facility decision makers. Use the interview worksheet in evidence.zip. Observe without coaching, rotate the order of uncertain loss and refilling examples, record time, assistance, errors, interpretation and abandonment. Ask for an unaided repeat with different inputs after 14 days. Record all failures and withdrawals in the denominator where consent permits. Stop and revise after any unsafe interpretation. Test engineers and residents separately before generalising. Customer demand, field utility and human usability remain open.
+
+### Draft review, 28 December 2026
+
+Chromium screenshot inspection covered Guided at 375 px and Engineering and Research at 1280 px. The first mobile decision began about 1,855 px below the document top. Use Review decision to bypass the diagrams. Revealing the final reading now focuses the finding.
+
+At 60 L/h, zero flow uncertainty and 12.461 hours gained, rounding before comparison produced a tie in USD and a single winner in INR. Rank in INR before formatting with a numerical tolerance of 1e-8 INR. Flag gaps below INR 1 as a display caution only. This threshold has no empirical significance. Pause the comparison if extra delay exceeds the continuous gain because the reference calculation clips negative gains to zero.
+
+The browser suite checks 540 synthetic days across five faults, four inlet capacities, three peaks, three supply durations and three starting volumes. Check every hourly stock balance and capacity bound and each daily demand total. The Python comparison tests numerical agreement within the shared assumptions.
+
+Release gates remain open. Ask an independent engineer to check the service assumptions, cost boundary and measurement uncertainty against the exported ledger. For each consented session record anonymous role, device, task order, time, assistance, interpretation, critical errors and repeat result outside this repository. Ask the participant to explain what evidence could change the repair choice. Record accessible navigation barriers separately. Keep production unchanged pending review.

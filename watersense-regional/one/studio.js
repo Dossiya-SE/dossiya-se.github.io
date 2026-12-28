@@ -94,6 +94,7 @@ function validate(v){
  }
  if(v.initial>v.capacity||v.reserve>v.capacity)return 'Initial storage and reserve must fit the tank.';
  if(v.source===1&&v.fault===2)return 'A pump failure requires a pumped supply.';
+ if(v.lag>v.gain)return "Extra delay exceeds response gain. This model cannot evaluate repairs later than direct repair.";
  if(v.idle>v.power)return 'Standby power exceeds active power.';
  return '';
 }
@@ -123,7 +124,7 @@ function tank(inlet,used,level,capacity,loss){
 }
 function verdict(title,message,kind=''){
  $('decision').className='card '+kind;
- $('decision').innerHTML='<small>Decision support</small><h2>'+title+'</h2><p>'+message+'</p>';
+ $('decision').innerHTML='<small>Decision support</small><h2 tabindex="-1">'+title+'</h2><p>'+message+'</p>';
 }
 function guided(v){
  const s=v.stage,gap=v.inlet-v.used-v.change,lo=gap-3*v.error,hi=gap+3*v.error;
@@ -139,7 +140,7 @@ function guided(v){
  else if(s<2){
   verdict(s?'Check actual use':'Check the tank first',s?'Obtain independent household use for this same hour.':'The tank could be refilling. Check its change in stored volume over the same hour.');
   $('decision').insertAdjacentHTML('beforeend',button('next',s?'Reveal simulated use':'Reveal storage change'));
-  $('next').onclick=()=>{$('fstage').value=++v.stage;update();($('next')||$('fstage')).focus()};
+  $('next').onclick=()=>{$('fstage').value=++v.stage;update();($('next')||$('decision').querySelector('h2')).focus()};
  }else if(conflict)verdict('Reconcile the evidence','Check all inflows, units, timestamps and meter bias before using this balance.','stop');
  else if(s>2)verdict(s===3?'Inspect the float valve':'Request a pipe inspection','The observation is a simulated input. Arrange an authorised inspection. Repeat the balance after repair.'+(lo<=0?' The loss magnitude is still uncertain.':''),'clear');
  else if(lo<=0)verdict('Loss remains uncertain','Zero is plausible. Repeat the readings with independent instruments before ordering a repair.');
@@ -243,11 +244,13 @@ function research(v){
  const names=['Direct repair','Continuous','Selected'];
  const rows=[{value:0,water:0,total:0,load:0,energy:0,carbon:0},a,b];
  const allowed=v.capital+v.install<=v.budget;
- const choices=rows.map((x,i)=>!i||allowed?Math.round(100*x.value*factor('c')):-Infinity);
- const best=Math.max(...choices),win=names.filter((_,i)=>choices[i]===best);
+ const choices=rows.map((x,i)=>!i||allowed?x.value:-Infinity);
+ // Compare in canonical INR before converting for display.
+ const eps=1e-8,best=Math.max(...choices),win=names.filter((_,i)=>best-choices[i]<=eps);
+ const close=allowed&&win.length===1&&best-choices.slice().sort((a,b)=>b-a)[1]<1;
  const stable=[low,high].every(q=>{
    const costs=[0,estimate(v,1,0,q).value,selected(q).value];
-   return costs.every((c,i)=>!allowed||i===names.indexOf(win[0])||c<costs[names.indexOf(win[0])])
+   return costs.every((c,i)=>!allowed||i===names.indexOf(win[0])||c<costs[names.indexOf(win[0])]-eps)
  });
  $('diagramTitle').textContent='Five year benefit vs direct repair';
  const scale=Math.max(1,...rows.map(x=>Math.abs(x.value)));
@@ -256,7 +259,7 @@ function research(v){
   return '<text x="18" y="'+(25+i*66)+'">'+names[i]+'</text><text x="415" text-anchor="end" y="'+(25+i*66)+'">'+money(x.value)+'</text><rect x="'+(x.value<0?220-size:220)+'" y="'+(34+i*66)+'" width="'+size+'" height="17" fill="'+(x.value<0?'#c0392b':'#007c83')+'"/>';
  }).join('')+'<path d="M220 30V190" stroke="#102f40"/><text x="30" y="218">Cost</text><text x="211" y="218">0</text><text x="350" y="218">Saving</text>','Five year benefit, exact values below',235);
  $('summary').innerHTML=pair('Continuous',money(a.value))+pair('Selected',money(b.value))+pair('Selected under uncertainty',range.map(x=>money(x.value)).join(' to '));
- verdict(!allowed?'Monitoring exceeds budget':win.length>1?'Tie at displayed precision':!stable?'Choice depends on flow':win[0]+' costs least',!allowed?'Direct repair is the baseline. Its own affordability is untested.':('At the central flow, lowest cost: '+win.join(' and ')+'. '+(!stable?'Check the flow independently before committing funds.':'Check actual response and service before acting.')),allowed&&stable&&win.length===1?'clear':'');
+ verdict(!allowed?'Monitoring exceeds budget':win.length>1?'Tie at model precision':!stable?'Choice depends on flow':close?'Difference below INR 1':win[0]+' costs least',!allowed?'Direct repair is the baseline. Its own affordability is untested.':('At the central flow, lowest cost: '+win.join(' and ')+'. '+(!stable?'Check the flow independently before committing funds.':'Check actual response and service before acting.')),allowed&&stable&&!close&&win.length===1?'clear':'');
  $('decision').innerHTML+=pair('Upfront cost',money(v.capital+v.install))+pair('Selected break even',Number.isFinite(b.threshold)?fmt(b.threshold)+' h gained':'No positive return')+pair('Effective gain',fmt(Math.max(0,v.gain-v.lag))+' h')+pair('Annual water saved',vol(b.water*1000))+pair('Net electricity saved',fmt(b.energy,3)+' kWh/yr')+pair('Operational CO₂ avoided',fmt(b.carbon,3)+' kg/yr');
  $('practice').innerHTML='<h2>Test the decision</h2><p>Try a two hour delay or 0.05 W of standby power. Watch the preferred repair and the sign of the energy saving.</p><p>Costs assume equal service. Confirm essential supply first. A duty cycle cannot establish detection reliability.</p><a href="#engineering">Explore service disruptions</a>';
  const points=rows.map((r,i)=>[r.water*1000*factor('v'),r.value*factor('c'),!rows.some(o=>o.water>=r.water&&o.value>=r.value&&(o.water>r.water||o.value>r.value))]);
@@ -302,3 +305,12 @@ $('upload').onchange=async e=>{
 const saved={};
 window.onhashchange=()=>{if(location.hash==='#workspace')return;saved[mode]=[values,scenario];const state=saved[location.hash.slice(1)];loadMode(state?.[0]);if(state){$('example').value=scenario=state[1];$('status').textContent='Restored session'}};
 loadMode();
+
+// Keep the active mode hash when jumping past the diagrams.
+$('error').insertAdjacentHTML('afterend',button('jumpDecision','Review decision ↓'));
+$('jumpDecision').onclick=()=>{
+ const target=$('decision').querySelector('h2')||$('error');
+ target.tabIndex=-1;
+ target.focus();
+ target.scrollIntoView({block:'center'});
+};
