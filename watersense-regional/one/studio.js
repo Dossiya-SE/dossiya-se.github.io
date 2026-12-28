@@ -359,12 +359,30 @@ function research(v){
  }
  $('decision').innerHTML+=pair('Upfront cost',money(v.capital+v.install))+pair('Selected break even',Number.isFinite(b.threshold)?fmt(b.threshold)+' h gained':'No positive return')+pair('Effective gain',fmt(Math.max(0,v.gain-v.lag))+' h')+pair('Annual water saved',vol(b.water*1000))+pair('Net electricity saved',fmt(b.energy,3)+' kWh/yr')+pair('Operational CO₂ avoided',fmt(b.carbon,3)+' kg/yr');
  $('practice').innerHTML='<h2>Test the decision</h2><p>Try a two hour delay or 0.05 W of standby power. Watch the preferred repair and the sign of the energy saving.</p><p>Costs assume equal service. Confirm essential supply first. A duty cycle cannot establish detection reliability.</p><a href="#engineering">Explore service disruptions</a>';
- const points=rows.map((r,i)=>[r.water*1000*factor('v'),r.value*factor('c'),!rows.some(o=>o.water>=r.water&&o.value>=r.value&&(o.water>r.water||o.value>r.value))]);
- const hours=Array.from({length:49},(_,i)=>[i,selected(v.flow,i).value*factor('c')]);
+ // Conditional on equal service. Each value is affine in overflow at fixed settings.
+ const candidates=allowed?rows:rows.slice(0,1);
+ const frontier=candidates.filter(r=>!candidates.some(o=>
+   o.water>=r.water&&o.value>=r.value&&(o.water>r.water||o.value>r.value)));
+ const ends=[low,high].map(q=>[0,estimate(v,1,0,q).value,selected(q).value].slice(0,candidates.length));
+ // The maximum regret of any fixed option occurs at an endpoint.
+ const ceiling=Math.min(...candidates.map((_,i)=>Math.max(...ends.map(y=>Math.max(...y)-y[i]))));
+ const hours=Array.from({length:49},(_,i)=>{
+   const h=v.lag+(48-v.lag)*i/48;
+   return [h,selected(v.flow,h).value*factor('c')];
+ });
  const sweep=Array.from({length:31},(_,i)=>{const q=low+(high-low)*i/30;return [q*factor('q'),selected(q).value*factor('c')]});
- $('chart').innerHTML='<h2>Break even</h2>Selected value ('+suffix('c')+') by continuous gain (h)'+plot(hours,'Gain from zero to 48 hours')+'<h3>Flow sensitivity</h3>Selected value ('+suffix('c')+') by overflow ('+suffix('q')+')'+plot(sweep,'Net benefit across flow range')+'<h3>Water and cost frontier</h3>Benefit ('+suffix('c')+') by annual volume saved ('+suffix('v')+')'+plot(points,'Three alternatives, ordered as in table',0,true)+'<p>Undominated on these two metrics: '+names.filter((_,i)=>points[i][2]).join(', ')+'. Includes options above budget. Equal points overlap.</p>';
+ const limits=[['Option','Low flow','High flow'],...candidates.map((r,i)=>[names[i],money(ends[0][i]),money(ends[1][i])])];
+ $('chart').innerHTML='<h2>Water and cost trade-offs</h2><p>At the central flow, these options are not outperformed on both water saved and five year benefit.</p>'+
+   '<strong id="frontier">'+frontier.map(r=>names[rows.indexOf(r)]).join(', ')+'</strong>'+
+   '<p>Equal service assumed. The upfront limit applies to added monitoring costs. Direct repair is the reference. Energy and access require separate review.</p>'+
+   (allowed?'<h3>Does flow change the decision?</h3><p>Five year benefit vs direct repair. Simulated overflow spans '+fmt(low*factor('q'),5)+' to '+fmt(high*factor('q'),5)+' '+suffix('q')+'. Zero means equal cost.</p>'+
+   table(limits)+(high>low?'<p>Selected benefit ('+suffix('c')+') by overflow ('+suffix('q')+')</p>'+plot(sweep,'Selected benefit in '+suffix('c')+' by flow in '+suffix('q')):'<p>Only one flow rate specified.</p>')+
+   '<p>Flow information alone can improve expected financial value by at most <b id="ceiling">'+money(ceiling)+'</b> before testing costs. This conservative bound uses the smallest worst case regret across options. It is not an expected saving.</p>'+
+   (ceiling>eps?'<p>Check independent overflow duration and volume first. Without probabilities and a test quote, refer any spending decision for review.</p>':'<p>No further flow test is justified for cost ranking alone.</p>')+
+   (v.lag<48?'<h3>Response sensitivity</h3>Selected benefit ('+suffix('c')+') by continuous response gain (h). Starts at the extra delay.'+plot(hours,'Response gain in hours and five year benefit'):'<p>Only a 48 hour response gain is in range.</p>'):'<p>Both monitoring options exceed the upfront limit. The table below retains their estimates for audit only.</p>');
  report=[['Option','Water saved L/yr','Monitor kWh/yr','Saved kWh/yr','Avoided CO2 kg/yr','Five year partial CO2e kg','Benefit '+suffix('c')],...rows.map((x,i)=>[(i+1)+' '+names[i],x.water*1000,x.load,x.energy,x.carbon,x.total,x.value*factor('c')])];
  $('analysis').innerHTML='<h2>Comparison with direct repair</h2>'+table(report.map(row=>row.map(x=>typeof x==='number'?fmt(x,3):x)))+'<p>Negative values mean an increase in burden or cost. Five year partial emissions deduct the entered embodied emissions for each purchase. Zero by default means uncounted. Travel and disposal are excluded.</p>';
+ report.push([],['Conditional frontier',frontier.map(r=>names[rows.indexOf(r)]).join(' / ')],['Flow information upper bound INR',ceiling],['Flow endpoints L/h',low,high],...candidates.map((r,i)=>[names[i]+' endpoints INR',ends[0][i],ends[1][i]]));
  $('methods').innerHTML='<h2>Reproduce the result</h2><p>Annual m³ saved = incidents × L/h × max(0, gain − extra delay) / 1000. Electricity saved = avoided pumping − 8.76 × average device watts − communications. Break even uses effective hours gained after delay. Five year benefit discounts yearly net water and power savings less maintenance, then deducts installation and equipment at purchase and replacement. No salvage credit. The initial budget applies to installation and equipment only.</p><p>Inputs use INR, litres and hours internally. USD uses 92.31 INR on 18 December 2026. Screen rounding does not change the model. Source: <a href="https://fred.stlouisfed.org/series/DEXINUS">DEXINUS</a>. Default grid factor 0.727 kg CO₂/kWh. Pump intensity rounded from the A32 fixture. Extreme flows and perfect response are hypothetical. Financial and carbon results exclude unpriced service failures.</p><a href="proposal.pdf">Sources and validation plan</a> · <a href="evidence.zip">Python reference and data</a>';
 }
 function download(name,body,type){
