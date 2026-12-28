@@ -55,6 +55,7 @@ const suffix=u=>({c:$('currency').value,v:$('unit').value,q:$('rate').value}[u]|
 const pair=(name,v)=>'<div class="pair"><span>'+name+'</span><b>'+v+'</b></div>';
 const button=(id,label)=>'<button class="primary" id="'+id+'">'+label+'</button>';
 const table=rows=>'<div class="scroll" tabindex="0" role="region" aria-label="Scrollable results"><table>'+rows.map((row,i)=>'<tr>'+row.map((x,j)=>i&&j?'<td>'+x+'</td>':'<th scope="'+(i?'row':'col')+'">'+x+'</th>').join('')+'</tr>').join('')+'</table></div>';
+const origins={};
 function loadMode(data){
  mode=modes.includes(location.hash.slice(1))?location.hash.slice(1):'guided';
  const i=modes.indexOf(mode);
@@ -68,6 +69,7 @@ function loadMode(data){
  reset(data);
 }
 function reset(data){
+ if(!data)origins[mode]='Example';
  scenario=$('example').value;
  values=data||Object.assign(Object.fromEntries(defs().map(([k,,d])=>[k,Array.isArray(d)?0:d])),examples[mode][scenario]);
  $('status').textContent=data?'Imported scenario':'';
@@ -83,7 +85,7 @@ function inputs(keep=false){
  }).join('')+'</details>').join('');
  for(const [k,,d,,,u] of defs()){
   const input=$('f'+k);
-  input.oninput=()=>{$('status').textContent='Custom inputs';values[k]=input.value===''?NaN:Number(input.value)/factor(u);update()};
+  input.oninput=()=>{if(k==='intensity'||origins[mode]!=='Pump estimate from daily model')origins[mode]='Edited simulation';$('status').textContent='Custom inputs';values[k]=input.value===''?NaN:Number(input.value)/factor(u);update()};
  }
 }
 function validate(v){
@@ -105,6 +107,10 @@ function update(){
  $('reading').textContent='';
  $('tick').textContent='';
  const error=validate(values);
+ $('tools').hidden=mode==='guided';
+ $('handoff').textContent='';
+ $('diagramTitle').textContent='Simulation paused';
+ report=[];
  $('error').textContent=error;
  for(const id of ['json','csv','print'])$(id).disabled=!!error;
  for(const id of ['picture','summary','decision','practice','analysis','methods','chart'])$(id).innerHTML='';
@@ -114,6 +120,26 @@ function update(){
    $('fused').disabled=values.stage<2;$('fchange').disabled=values.stage<1;
  }
  if(mode==='engineering')$('fleak').disabled=values.fault!==1;
+ if(mode==='research'&&origins.research==='Pump estimate from daily model'&&saved.engineering){
+   const e=saved.engineering[0];
+   if(!checkCase('engineering',e)){
+     const k=pumpModel(e).intensity;
+     if(!e.q||!e.duration||k>10||!Number.isFinite(k)){
+       verdict('Pump estimate outside model','Restore the example or edit the pump intensity.','stop');
+       $('json').disabled=$('csv').disabled=$('print').disabled=true;
+       return;
+     }
+     values.intensity=k;
+     $('fintensity').value=fmt(k,10);
+   }
+ }
+ const blocked=caseContext();
+ if(mode==='research'&&blocked){
+   verdict('Comparison suspended',blocked,'stop');
+   $('csv').disabled=true;
+   $('print').disabled=true;
+   return;
+ }
  ({guided,engineering,research}[mode])(values);
 }
 const svg=(body,title,h=250)=>'<svg viewBox="0 0 440 '+h+'" role="img" aria-label="'+title+'">'+body+'</svg>';
@@ -131,8 +157,12 @@ function verdict(title,message,kind=''){
  $('decision').className='card '+kind;
  $('decision').innerHTML='<small>Decision support</small><h2 tabindex="-1">'+title+'</h2><p>'+message+'</p>';
 }
+function bounds(v){
+ const gap=v.inlet-v.used-v.change;
+ return {gap,lo:gap-3*v.error,hi:gap+3*v.error};
+}
 function guided(v){
- const s=v.stage,gap=v.inlet-v.used-v.change,lo=gap-3*v.error,hi=gap+3*v.error;
+ const s=v.stage,{gap,lo,hi}=bounds(v);
  $('diagramTitle').textContent='One hour balance';
  const conflict=s>=2&&(hi<0||(s>2&&hi<=0));
  $('picture').innerHTML=tank(v.inlet,s>=2?v.used:null,0,300,s>=2?gap:null);
@@ -152,7 +182,7 @@ function guided(v){
  else verdict('Loss indicated, cause unknown','Inspect the overflow outlet and pipework independently. Record the observed result under Available evidence. The balance cannot locate a fault.');
  $('practice').innerHTML='<h2>Check your reasoning</h2>With 100 L in, 40 L used and storage rising by 60 L, how much is unexplained?<p><button id="zero">0 L</button> <button id="sixty">60 L</button></p><div id="learn" role="status"></div>';
  for(const k of ['zero','sixty'])$(k).onclick=()=>$('learn').textContent=(k==='zero'?'Correct. ':'Check the storage change. ')+'The tank retained the remaining 60 L. Repeat this check without assistance after 14 days.';
- $('analysis').innerHTML='<h2>After the inspection</h2>Record the cause, corrective action and comparable readings before and after repair. If the discrepancy returns, reopen the investigation. <a href="#engineering">Model an interruption</a> or <a href="#research">compare monitoring schedules</a>. These separate exercises never infer a fault from your readings.';
+ $('analysis').innerHTML='<h2>After the inspection</h2>Record the cause, corrective action and comparable readings before and after repair. If the discrepancy returns, reopen the investigation. <a href="#engineering">Model an interruption</a> or <a href="#research">compare monitoring schedules</a>. The comparison uses separate assumptions for recurrence and flow.';
  $('methods').innerHTML='<h2>Balance rule</h2>'+(v.experience?'Residual = inlet − use − Δstorage. Conservative error bound = 3ε.':'Subtract household use and the increase in tank water from the amount entering. Each reading may be high or low by the amount you entered.')+' The boundary assumes no other supply. The illustration does not estimate an absolute tank level.';
  report=[['Evidence stage','Gap (L)','Lower (L)','Upper (L)'],[s,...(s<2?['unknown','unknown','unknown']:[gap,lo,hi])]];
 }
@@ -203,12 +233,9 @@ function balance(r){
 }
 function engineering(v){
  const rows=simulate(v),r=rows[+$('hour').value-1],sum=k=>rows.reduce((a,b)=>a+b[k],0);
- const d=v.diam/1000,u=v.q/3.6e6/(Math.PI*d*d/4),re=u*d/1e-6;
- const f=!re?0:re<2300?64/re:.25/Math.log10(v.rough/1000/(3.7*d)+5.74/re**.9)**2;
- const head=v.lift+v.pressure/9.81+f*v.pipe/d*u*u/19.62;
- const k=v.source?0:9.81*head/(3600*v.eff/100),time=v.q?sum('inlet')/v.q:0;
+ const {head,re,u,f,intensity:k}=pumpModel(v),time=v.q?sum('inlet')/v.q:0;
  const losses=sum('lost')+sum('overflow')>1e-7;
- const risk=sum('critical')>1e-7,low=rows.some(x=>x.end<v.reserve);
+ const risk=sum('critical')>1e-7,low=rows.some(x=>x.end<v.reserve||x.level<v.reserve);
  const recovery=rows.find(x=>x.t>v.onset+v.length&&x.end>=v.initial-1e-7&&x.unmet<1e-7);
  if(!ledgerOK(rows,v)){
    $('error').textContent='Water balance failed. Results suspended.';
@@ -272,6 +299,11 @@ function research(v){
  }).join('')+'<path d="M220 30V190" stroke="#102f40"/><text x="30" y="218">Cost</text><text x="211" y="218">0</text><text x="350" y="218">Saving</text>','Five year benefit, exact values below',235);
  $('summary').innerHTML=pair('Continuous',money(a.value))+pair('Selected',money(b.value))+pair('Selected under uncertainty',range.map(x=>money(x.value)).join(' to '));
  verdict(!allowed?'Monitoring exceeds budget':win.length>1?'Tie at model precision':!stable?'Choice depends on flow':close?'Difference below INR 1':win[0]+' costs least',!allowed?'Direct repair is the baseline. Its own affordability is untested.':('At the central flow, lowest cost: '+win.join(' and ')+'. '+(!stable?'Check the flow independently before committing funds.':'Check actual response and service before acting.')),allowed&&stable&&!close&&win.length===1?'clear':'');
+ if(range[0].value<0&&range[1].value>0&&allowed){
+   const p=document.createElement('p');
+   p.textContent='Compared with direct repair, the selected schedule could cost '+money(-range[0].value)+' more or save '+money(range[1].value)+' over five years.';
+   $('decision').append(p);
+ }
  $('decision').innerHTML+=pair('Upfront cost',money(v.capital+v.install))+pair('Selected break even',Number.isFinite(b.threshold)?fmt(b.threshold)+' h gained':'No positive return')+pair('Effective gain',fmt(Math.max(0,v.gain-v.lag))+' h')+pair('Annual water saved',vol(b.water*1000))+pair('Net electricity saved',fmt(b.energy,3)+' kWh/yr')+pair('Operational CO₂ avoided',fmt(b.carbon,3)+' kg/yr');
  $('practice').innerHTML='<h2>Test the decision</h2><p>Try a two hour delay or 0.05 W of standby power. Watch the preferred repair and the sign of the energy saving.</p><p>Costs assume equal service. Confirm essential supply first. A duty cycle cannot establish detection reliability.</p><a href="#engineering">Explore service disruptions</a>';
  const points=rows.map((r,i)=>[r.water*1000*factor('v'),r.value*factor('c'),!rows.some(o=>o.water>=r.water&&o.value>=r.value&&(o.water>r.water||o.value>r.value))]);
@@ -295,9 +327,9 @@ $('motion').onclick=()=>{
 };
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('motion').disabled=true;$('motion').textContent='Reduced motion'}
 for(const id of ['currency','unit','rate'])$(id).onchange=()=>{inputs(true);update()};
-$('json').onclick=()=>download('WaterSense-'+mode+'.json',JSON.stringify({schema:1,mode,values},null,2),'application/json');
+$('json').onclick=()=>download('WaterSense-'+mode+'.json',JSON.stringify({schema:2,mode,revision,units:'L,L/h,INR',source:'simulation',cases:caseValues(),origins},null,2),'application/json');
 $('csv').onclick=()=>{
- const rows=[['Synthetic scenario',mode],['Model','A44 trial'],['Session revision',revision],['Selected hour',mode==='engineering'?$('hour').value:'n/a'],['Currency', $('currency').value],['Conclusion',$('decision').querySelector('h2').textContent],['Input','Canonical value'],...defs().map(([k,label,d,,,u])=>[label+({q:' L/h',v:' L',c:' INR'}[u]||''),Array.isArray(d)?d[values[k]]:values[k]]),[],...report];
+ const rows=[['Synthetic scenario',mode],['Model','A44 trial'],['Session revision',revision],['Source',origins[mode]],['Context',$('handoff').innerText],['Selected hour',mode==='engineering'?$('hour').value:'n/a'],['Currency', $('currency').value],['Conclusion',$('decision').querySelector('h2').textContent],['Input','Canonical value'],...defs().map(([k,label,d,,,u])=>[label+({q:' L/h',v:' L',c:' INR'}[u]||''),Array.isArray(d)?d[values[k]]:values[k]]),[],...report];
  download('WaterSense-'+mode+'.csv',rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv');
 };
 $('print').onclick=()=>{for(const el of document.querySelectorAll('details'))el.open=true;window.print()};
@@ -306,15 +338,86 @@ $('upload').onchange=async e=>{
  try{
   if(f.size>20000)throw Error();
   const x=JSON.parse(await f.text());
-  if(x.schema!==1||!modes.includes(x.mode)||!x.values||Array.isArray(x.values))throw Error();
-  const keys=Object.values(groups[x.mode]).flat().map(a=>a[0]);
-  if(Object.keys(x.values).length!==keys.length||!keys.every(k=>Object.hasOwn(x.values,k)))throw Error();
-  const before=mode;mode=x.mode;const error=validate(x.values);mode=before;if(error)throw Error();
-  if(mode!==x.mode)saved[mode]=[values,scenario]; history.replaceState(null,'','#'+x.mode);loadMode(x.values);
+  if(!modes.includes(x.mode)||![1,2].includes(x.schema))throw Error();
+  const cases=x.schema===1?{[x.mode]:x.values}:x.cases;
+  if(x.schema===2&&(x.units!=='L,L/h,INR'||x.source!=='simulation'))throw Error();
+  if(!cases?.[x.mode]||Object.keys(cases).some(k=>!modes.includes(k)))throw Error();
+  for(const [name,v] of Object.entries(cases)){
+    if(!v||Array.isArray(v)||checkCase(name,v))throw Error();
+  }
+  if(!confirm('Replace the current session with this simulation?'))return;
+  for(const k of modes){
+    delete saved[k];delete origins[k];
+    if(cases[k]){
+      origins[k]=k==='research'&&cases.engineering&&x.schema===2&&x.origins?.research==='Pump estimate from daily model'?'Pump estimate from daily model':'Imported simulation';
+      saved[k]=[cases[k],Object.keys(examples[k])[0]];
+    }
+  }
+  history.replaceState(null,'','#'+x.mode);loadMode(cases[x.mode]);
  }catch{$('status').textContent='Import rejected. Use an unmodified WaterSense JSON export.'}
  e.target.value='';
 };
 const saved={};
+function caseValues(){
+ return {...Object.fromEntries(Object.entries(saved).map(([k,v])=>[k,v[0]])),[mode]:values};
+}
+function checkCase(name,v){
+ const before=mode;
+ try{
+   mode=name;
+   return Object.keys(v).length!==defs().length||validate(v);
+ }finally{mode=before}
+}
+function caseContext(){
+ const all=caseValues(),g=all.guided,e=all.engineering;
+ const panel=$('handoff');
+ const line=text=>{const p=document.createElement('p');p.textContent=text;panel.append(p)};
+ let stop='';
+ for(const [name,v] of Object.entries(all)){
+   if(checkCase(name,v)){
+     stop='Correct the incomplete '+name+' inputs before comparison.';
+     $('json').disabled=true;
+   }
+ }
+ if(!stop&&g){
+   if(g.service!==0)stop='Essential supply is uncertain or at risk. Review the investigation with the site engineer.';
+   if(mode!=='guided'){
+     const {lo,hi}=bounds(g);
+     line(g.stage<2?'One hour balance incomplete.':'One hour gap ('+origins.guided+'): '+vol(lo)+' to '+vol(hi)+'. This is not an overflow rate.');
+   }
+ }
+ if(!stop&&e&&mode!=='engineering'){
+   const rows=simulate(e);
+   if(!ledgerOK(rows,e)||rows.some(r=>r.critical>1e-7||r.end<e.reserve||r.level<e.reserve))
+     stop='The daily simulation fails the service, reserve or balance check. Review the building inputs.';
+   else line('The daily simulation meets the entered essential demand and hourly reserve targets.');
+ }
+ if(stop)line(stop);
+ if(mode==='research'&&e&&!stop){
+   const k=pumpModel(e).intensity;
+   if(e.q>0&&e.duration>0&&k>=0&&k<=10){
+     line((origins.research==='Pump estimate from daily model'?'Linked to daily supply. Edit pump intensity to unlink. ':'')+'Daily pump estimate '+fmt(k,5)+' kWh/m³. Apply only if the same supply and pump serve the overflow.');
+     const transfer=document.createElement('button');
+     transfer.textContent='Use this pump estimate';
+     transfer.onclick=()=>{
+       values.intensity=k;
+       origins.research='Pump estimate from daily model';
+       inputs(true);update();
+       $('status').textContent='Pump estimate applied. Other assumptions unchanged.';
+       $('jumpDecision').focus();
+     };
+     panel.append(transfer);
+   }
+ }
+ if(mode==='research')line('Hypothetical comparison only. Equal service is assumed. Confirm the cause, recurrence and response time separately. No readings were converted to annual losses.');
+ else if(mode==='engineering')line('Check essential supply and tank reserve before comparing costs. The daily profile is a separate assumption.');
+ else line('Use one hour of readings from the same tank. Check essential supply first.');
+ const link=document.createElement('a');
+ link.href=mode==='guided'?'#engineering':mode==='engineering'?'#research':'#engineering';
+ link.textContent=mode==='engineering'?'Compare monitoring costs →':'Check daily supply →';
+ panel.append(link);
+ return stop;
+}
 window.onhashchange=()=>{if(location.hash==='#workspace')return;saved[mode]=[values,scenario];const state=saved[location.hash.slice(1)];loadMode(state?.[0]);if(state){$('example').value=scenario=state[1];$('status').textContent='Restored session'}};
 loadMode();
 
@@ -347,4 +450,12 @@ function inspectHour(r,v){
  const render=()=>{$('reading').textContent='Simulation · Hour '+r.t+' · '+notes[$('part').selectedIndex]};
  $('part').onchange=render;
  render();
+}
+
+function pumpModel(v){
+ const d=v.diam/1000,u=v.q/3.6e6/(Math.PI*d*d/4),re=u*d/1e-6;
+ const f=!re?0:re<2300?64/re:.25/Math.log10(v.rough/1000/(3.7*d)+5.74/re**.9)**2;
+ const head=v.lift+v.pressure/9.81+f*v.pipe/d*u*u/19.62;
+ const k=v.source?0:9.81*head/(3600*v.eff/100);
+ return {head,re,u,f,intensity:k};
 }

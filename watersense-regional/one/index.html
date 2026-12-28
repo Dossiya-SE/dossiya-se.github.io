@@ -3,20 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WaterSense ONE | Building water decisions</title>
 <meta name="description" content="Trace a rooftop tank overflow, compare monitoring schedules and inspect the evidence behind WaterSense ONE.">
-<link rel="stylesheet" href="one.css"><script defer src="model.js"></script><style>
+<link rel="stylesheet" href="one.css"><style>
 @media(max-width:920px){nav{justify-content:center;gap:4px}nav div{justify-content:center;gap:0 14px;font-size:14px}nav div a{padding:5px 0}html{scroll-padding-top:138px}}
 @media(max-height:500px){html{scroll-padding-top:10px}}
 </style></head>
 <body>
-<header><nav aria-label="Portfolio"><a class="brand" href="#top"><svg width="27" height="36" viewBox="0 0 30 40" aria-hidden="true"><path fill="#38BDF8" d="M15 1Q1 18 1 25a14 14 0 0 0 28 0Q29 18 15 1"/><path d="M5 24q5-5 10 0t10 0M7 30q4-4 8 0t8 0" stroke="#102F40" fill="none" stroke-width="2"/></svg>WaterSense <b>ONE</b></a><div><a href="#top">Overview</a><a href="#lab">Laboratory</a><a href="#comparison">Scenarios</a><a href="studio.html#research">Research</a><a href="#evidence">Documentation</a></div></nav></header>
-<main id="top">
-<section class="hero">
-<div><small>Building water systems · India</small>
-<h1>Where did the<br>water go?</h1>
-<p>WaterSense ONE helps building managers investigate water loss and decide when a repair or another measurement is worth the cost.</p>
-<div class="actions"><a class="btn" href="studio.html">Try the guided lab →</a><a href="proposal.pdf">Read proposal (PDF)</a></div>
-</div>
-<figure>
+<header><nav aria-label="Portfolio"><a class="brand" href="index.html"><svg width="27" height="36" viewBox="0 0 30 40" aria-hidden="true"><path fill="#38BDF8" d="M15 1Q1 18 1 25a14 14 0 0 0 28 0Q29 18 15 1"/><path d="M5 24q5-5 10 0t10 0M7 30q4-4 8 0t8 0" stroke="#102F40" fill="none" stroke-width="2"/></svg>WaterSense <b>ONE</b></a><div><a href="studio.html#guided">Investigate</a><a href="studio.html#engineering">Engineering</a><a href="evidence.html">Evidence</a></div></nav></header><main id="top">
+<section class="hero"><div><small>Building water systems</small>
+<h1>Find the cause before deciding what to repair.</h1>
+<p>Check where water may be going, what you still need to measure and which repairs can keep water available to residents.</p>
+<div class="actions"><a class="btn" href="studio.html#guided">Start an investigation →</a></div>
+</div><figure>
 <svg viewBox="0 0 490 350" role="img" aria-label="One hour simulation. Tank storage is constant, 100 litres enter, 40 litres go to residents and 60 litres are unexplained.">
 <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#cce3e5"/></pattern><linearGradient id="w" x2="0" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".52"/></linearGradient></defs>
 <rect width="490" height="350" fill="url(#grid)"/>
@@ -29,29 +26,11 @@
 <g font-family="Arial" fill="#102F40" font-weight="bold" font-size="24"><text x="25" y="73">100 L</text><text x="350" y="111" fill="#924304">60 L ?</text><text x="405" y="247">40 L</text><text x="181" y="215">ΔV = 0</text>
 <g font-size="14" letter-spacing="1"><text x="25" y="45">INLET</text><text x="330" y="80">UNEXPLAINED</text><text x="346" y="197">RESIDENTS</text><text x="183" y="189">STORAGE</text></g></g></svg>
 <figcaption>Simulated tank balance <span>1 hour</span></figcaption></figure></section>
-<section id="lab">
-<small>Interactive lab</small><h2>Start with a question</h2>
-<p>In one hour, 100 litres enter a tank and residents use 40. The water level stays constant. What could explain the remaining 60 litres?</p>
-<div class="steps">
-<a href="studio.html#guided"><small>Guided</small><h3>Where is water lost?</h3>Check the readings and learn why the gap alone cannot distinguish a leak from an overflow.<strong>Investigate the tank →</strong></a>
-<a href="studio.html#engineering"><small>Engineering</small><h3>Will the tank last?</h3>Adjust demand, storage and supply interruptions. Follow the water level over 24 hours.<strong>Model a building →</strong></a>
-<a href="studio.html#research"><small>Research</small><h3>Is monitoring worth it?</h3>Compare repair costs and see when uncertainty in the flow rate changes the decision.<strong>Test the economics →</strong></a>
-</div><p><a href="#comparison">Compare sensor schedules on this page ↓</a></p></section>
-<section id="comparison"><small>Quick experiment · Simulation</small><h2>How often should the sensor run?</h2><p>Choose “Two hours late” to see how a detection delay changes the least expensive option. Select “Reference case” to reset.</p>
-<div class="actions"><button id="reset">Reference case</button><button id="slow">Two hours late</button><button id="idle">Standby load</button></div>
-<div class="work"><div id="controls"></div><div class="results">
-<div aria-live="polite"><small>Lowest modelled cost</small><h3 id="winner"></h3><p id="why"></p></div>
-<table><thead><tr><th>Change vs direct repair</th><th>Continuous</th><th>Selected</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="note">Positive savings favour monitoring. Negative values indicate an increase in use, emissions or cost. Totals use unrounded inputs.</p>
-<button id="download">Download scenario CSV ↓</button></div></div>
-<noscript>Enable JavaScript to calculate scenarios. The proposal includes the reference results.</noscript>
-<details><summary>Equations, assumptions and uncertainty</summary>
-<p>Saved volume = 10 incidents × flow × hours gained ÷ 1,000. The selected schedule loses the extra delay, with a minimum gain of zero. The model excludes responses later than conventional repair. Monitoring kWh = 8.76 × average watts. Net electricity saved = 0.074425 kWh/m³ × saved volume − monitoring electricity.</p>
-<p>Five year value in USD = [(30 × annual m³ saved + 8 × annual net kWh saved − 100) × 3.99271 − 500] ÷ 92.31. The original inputs are in Indian rupees. The discount rate is 8%. The <a href="https://fred.stlouisfed.org/series/DEXINUS">18 December 2026 reference rate</a> is fixed. Operational emissions use 0.727 kg CO₂/kWh. See the proposal for sources.</p>
-<p>Both options assume equal water service and final storage. The device draws 0.5 W when active. Idle power applies only during inactive time. Communications, transport, embodied emissions and assessment fees are excluded. A duty cycle alone cannot predict missed events. Actual response times require independent tests.</p></details>
-</section>
-<section id="evidence"><small>Documentation · Computational prototype</small><h2>What the evidence supports</h2>
-<p>In a separate simulation, the decision value strategy matched manual inspection on cost and accuracy. It used fewer tests than the information gain strategy but lost 55.82 more litres per incident. Field savings and customer demand remain unverified.</p>
-<div class="links"><a href="proposal.pdf">Scientific proposal <span>6 pages · PDF →</span></a><a href="pitch.pdf">Project pitch <span>6 slides · PDF →</span></a><a href="evidence.zip" download>Reproduce the calculations <span>Python + data · ZIP ↓</span></a><a href="https://github.com/Dossiya-SE/dossiya-se.github.io/tree/watersense/a33-validation/watersense-regional/validation/a33">Validation repository <span>GitHub →</span></a></div><h3>Related tools</h3><div class="links"><a href="demo.html">Tank walkthrough <span>Four steps →</span></a><a href="offline.zip" download>Offline ZIP ↓</a><a href="../">Regional design laboratory <span>India atlas and design →</span></a><a href="../../watersense/">Diagnostic laboratory <span>Evidence and uncertainty →</span></a></div>
-<h3>Next step in Bengaluru</h3><p>Proposed work includes 130 exploratory runs and an 11 week residential pilot. The provisional site budget is US$351.53, subject to quotations. No pilot site is confirmed.</p></section>
-</main><footer><a href="#top">Back to overview ↑</a></footer></body></html>
+<footer><a href="evidence.html">Review the scientific evidence →</a><p>Computational prototype · Physical validation pending</p></footer></main>
+<script>
+function legacy(){
+ const routes={'#lab':'studio.html#guided','#comparison':'studio.html#research','#evidence':'evidence.html'};
+ if(routes[location.hash])location.replace(routes[location.hash]);
+}
+legacy();window.addEventListener('hashchange',legacy);
+</script></body></html>

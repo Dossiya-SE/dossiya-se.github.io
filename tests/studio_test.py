@@ -13,6 +13,7 @@ with sync_playwright() as pw:
  for width in [1440,768,375,320]:
   t=b.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
   t.set_default_timeout(3500)
+  t.on("dialog",lambda d:d.accept())
   errors=[]
   t.on('pageerror',lambda e:errors.append(str(e)))
   t.goto((root/'studio.html').as_uri())
@@ -70,6 +71,10 @@ with sync_playwright() as pw:
     t.click('#reset');t.select_option('#unit','m³');t.select_option('#rate','L/min')
     check()
    else:
+    assert 'suspended' in t.inner_text('#decision') and t.is_disabled('#csv')
+    t.click('nav a[href="#engineering"]');t.wait_for_selector('#ftype')
+    t.select_option('#example','Healthy system')
+    t.click('nav a[href="#research"]');t.wait_for_selector('#fflow')
     assert 'depends' in t.inner_text('#decision')
     t.select_option('#currency','INR')
     assert '186.17' in t.inner_text('#summary'),t.inner_text('#summary')

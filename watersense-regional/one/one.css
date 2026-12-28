@@ -53,3 +53,10 @@ main :focus-visible,footer :focus-visible{outline-color:#102F40}
 #controls input{accent-color:#007C83}
 .links a:hover{color:#007C83}
 }
+h1{font-size:clamp(40px,5.1vw,72px);line-height:1.07}
+.hero{min-height:65vh;gap:48px}
+.hero .actions a.btn{color:white;text-decoration:none}
+footer{font:16px/1.5 system-ui;text-transform:none;letter-spacing:0}
+footer a{color:#007C83}
+#evidence h2{font-size:32px;margin-top:40px}
+@media(max-width:800px){.hero{gap:26px}.hero figure{max-width:510px}nav div a{padding:10px 2px}}
