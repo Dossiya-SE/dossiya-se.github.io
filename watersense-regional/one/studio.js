@@ -115,9 +115,9 @@ const svg=(body,title,h=250)=>'<svg viewBox="0 0 440 '+h+'" role="img" aria-labe
 function tank(inlet,used,level,capacity,loss){
  const fill=125*level/capacity;
  return svg('<g stroke="#102f40" stroke-width="13" fill="none"><path d="M14 64H170V103M292 180H362V218H429"/></g>'+
- [[inlet,'M14 64H170V103'],[used,'M292 180H362V218H429']].map(([q,d])=>'<path d="'+d+'" stroke="'+(q?'#1677b8':'#91a4ac')+'" stroke-width="8" fill="none"/>'+(q?'<path class="flow" d="'+d+'" stroke="#fff" stroke-width="2" stroke-dasharray="7 14" fill="none"/>':'')).join('')+
+ [[inlet,'M14 64H170V103'],[used,'M292 180H362V218H429']].map(([q,d])=>'<path d="'+d+'" stroke="'+(q?'#38BDF8':'#91a4ac')+'" stroke-width="8" fill="none"/>'+(q?'<path class="flow" d="'+d+'" stroke="#102F40" stroke-width="2" stroke-dasharray="7 14" fill="none"/>':'')).join('')+
  '<rect x="130" y="79" width="170" height="139" rx="9" fill="white" stroke="#102f40" stroke-width="3"/>'+
- '<rect x="137" y="'+(211-fill)+'" width="156" height="'+fill+'" fill="#87d6e8"/><path d="M114 222H315M145 222V239M280 222V239" stroke="#102f40" stroke-width="4"/>'+
+ '<rect x="137" y="'+(211-fill)+'" width="156" height="'+fill+'" fill="#38BDF8"/><path d="M114 222H315M145 222V239M280 222V239" stroke="#102f40" stroke-width="4"/>'+
  '<text x="12" y="24">Inlet</text><text x="12" y="46">'+vol(inlet)+'</text><text x="317" y="132">Served</text><text x="317" y="153">'+(used==null?'Unknown':vol(used))+'</text>'+
  '<text x="215" y="148" text-anchor="middle">'+(loss==null?'Storage unknown':vol(level))+'</text><text x="215" y="169" text-anchor="middle">'+(loss==null?'':fmt(level/capacity*100,1)+'% full')+'</text>'+
  '<path d="M300 95h30V74" stroke="#ae6900" stroke-width="3" stroke-dasharray="5 3" fill="none"/><text x="265" y="24">Loss / gap</text><text x="265" y="46">'+(loss==null?'Unknown':vol(loss))+'</text>','Storage and water paths. Exact volumes below.');
@@ -158,8 +158,8 @@ function plot(points,title,band=0,dots=false){
  const Y=y=>162-130*(y-min)/(max-min||1);
  const line=(offset=0)=>points.map(([x,y])=>X(x)+','+Y(y+offset));
  let body='<path d="M70 30V162M70 '+Y(0)+'H410" stroke="#637884" fill="none"/>';
- if(band)body+='<polygon fill="#afe0e9" points="'+line(band).concat(line(-band).reverse()).join(' ')+'"/>';
- if(!dots)body+='<polyline points="'+line().join(' ')+'" stroke="#1677b8" stroke-width="3" fill="none"/>';
+ if(band)body+='<polygon fill="#BDEAFF" points="'+line(band).concat(line(-band).reverse()).join(' ')+'"/>';
+ if(!dots)body+='<polyline points="'+line().join(' ')+'" stroke="#007C83" stroke-width="3" fill="none"/>';
  else points.forEach(([x,y,name],i)=>body+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="6" fill="'+(name?'#007C83':'#b77a1d')+'"/><text text-anchor="middle" x="'+X(x)+'" y="'+(Y(y)-10+i*3)+'">'+(i+1)+'</text>');
  return svg(body+'<text x="64" text-anchor="end" y="30">'+fmt(max)+'</text><text x="64" text-anchor="end" y="165">'+fmt(min)+'</text><text x="70" y="190">'+fmt(Math.min(...xs))+'</text><text x="405" text-anchor="end" y="190">'+fmt(Math.max(...xs))+'</text>',title,200);
 }
@@ -186,7 +186,7 @@ function simulate(v){
 function balance(r){
  const total=r.inlet+r.level;
  let y=22;
- const parts=[['Served',r.used,'#007C83'],['Stored',r.end,'#1677b8'],['Lost',r.lost+r.overflow,'#c0392b']];
+ const parts=[['Served',r.used,'#007C83'],['Stored',r.end,'#38BDF8'],['Lost',r.lost+r.overflow,'#c0392b']];
  let body='';
  for(const [name,x,color] of parts){
   const w=120*x/(total||1),j=parts.findIndex(p=>p[0]===name);
