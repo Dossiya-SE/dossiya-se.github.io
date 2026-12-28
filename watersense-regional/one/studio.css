@@ -48,3 +48,6 @@ input[type=range]{accent-color:var(--teal)}
 thead{background:var(--navy);color:white}
 aside{border-top:4px solid var(--water)}
 }
+#inspector{margin:16px 0;padding:14px;background:#EAF8FF;border-left:4px solid #007C83;border-radius:6px}
+#inspector select{margin:4px 0}
+#reading{font-size:15px;margin:6px 0 0}

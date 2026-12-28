@@ -98,7 +98,12 @@ function validate(v){
  if(v.idle>v.power)return 'Standby power exceeds active power.';
  return '';
 }
+let revision=0;
 function update(){
+ revision++;
+ $('inspector').hidden=true;
+ $('reading').textContent='';
+ $('tick').textContent='';
  const error=validate(values);
  $('error').textContent=error;
  for(const id of ['json','csv','print'])$(id).disabled=!!error;
@@ -205,10 +210,17 @@ function engineering(v){
  const losses=sum('lost')+sum('overflow')>1e-7;
  const risk=sum('critical')>1e-7,low=rows.some(x=>x.end<v.reserve);
  const recovery=rows.find(x=>x.t>v.onset+v.length&&x.end>=v.initial-1e-7&&x.unmet<1e-7);
+ if(!ledgerOK(rows,v)){
+   $('error').textContent='Water balance failed. Results suspended.';
+   for(const id of ['json','csv','print'])$(id).disabled=true;
+   verdict('Review the hourly records','No decision is available.','stop');
+   return;
+ }
  $('tick').textContent=r.t+' of 24';
  $('diagramTitle').textContent=groups.engineering['Building and demand'][0][2][v.type]+' · hour '+r.t;
  $('picture').innerHTML=tank(r.inlet,r.used,r.end,v.capacity,r.overflow+r.lost);
  $('summary').innerHTML=pair('Inlet / served',vol(r.inlet)+' / '+vol(r.used))+pair('End storage',vol(r.end))+pair('Overflow / leak',vol(r.overflow)+' / '+vol(r.lost));
+ inspectHour(r,v);
  const band=3*(v.precision+v.resolution/2);
  $('chart').innerHTML='<h2>Hourly balance</h2>'+balance(r)+'<h3>Storage by hour ('+suffix('v')+')</h3>'+plot([[0,v.initial],...rows.map(x=>[x.t,x.end])].map(([x,y])=>[x,y*factor('v')]),'End storage for each hour')+
  '<h3>Apparent gap with error band ('+suffix('v')+')</h3>'+plot(rows.map(x=>[x.t,x.residual*factor('v')]),'Hourly residual with worst case errors',band*factor('v'))+pair('Hour '+r.t+' interval',vol(r.residual-band)+' to '+vol(r.residual+band));
@@ -285,7 +297,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('motion').disabled=
 for(const id of ['currency','unit','rate'])$(id).onchange=()=>{inputs(true);update()};
 $('json').onclick=()=>download('WaterSense-'+mode+'.json',JSON.stringify({schema:1,mode,values},null,2),'application/json');
 $('csv').onclick=()=>{
- const rows=[['Synthetic scenario',mode],['Currency', $('currency').value],['Conclusion',$('decision').querySelector('h2').textContent],['Input','Canonical value'],...defs().map(([k,label,d,,,u])=>[label+({q:' L/h',v:' L',c:' INR'}[u]||''),Array.isArray(d)?d[values[k]]:values[k]]),[],...report];
+ const rows=[['Synthetic scenario',mode],['Model','A44 trial'],['Session revision',revision],['Selected hour',mode==='engineering'?$('hour').value:'n/a'],['Currency', $('currency').value],['Conclusion',$('decision').querySelector('h2').textContent],['Input','Canonical value'],...defs().map(([k,label,d,,,u])=>[label+({q:' L/h',v:' L',c:' INR'}[u]||''),Array.isArray(d)?d[values[k]]:values[k]]),[],...report];
  download('WaterSense-'+mode+'.csv',rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv');
 };
 $('print').onclick=()=>{for(const el of document.querySelectorAll('details'))el.open=true;window.print()};
@@ -314,3 +326,25 @@ $('jumpDecision').onclick=()=>{
  target.focus();
  target.scrollIntoView({block:'center'});
 };
+
+function ledgerOK(rows,v){
+ const near=(a,b)=>Math.abs(a-b)<=1e-7;
+ return rows.length===24 && rows.every((r,i)=>{
+   const demand=v.people*v.homes*v.daily/24*([7,8,18,19].includes(i)?v.peak:(24-4*v.peak)/20);
+   return r.t===i+1 && [r.inlet,r.end,r.used,r.unmet,r.lost,r.overflow,r.level].every(n=>Number.isFinite(n)&&n>=0)
+     && r.end<=v.capacity+1e-7 && near(r.level,i?rows[i-1].end:v.initial)
+     && near(r.used+r.unmet,demand) && near(r.level+r.inlet,r.end+r.used+r.lost+r.overflow);
+ });
+}
+function inspectHour(r,v){
+ $('inspector').hidden=false;
+ const notes=[
+   'Started at '+vol(r.level)+', ended at '+vol(r.end)+' of '+vol(v.capacity)+'.',
+   vol(r.inlet)+' supplied. Pressure is not verified.',
+   vol(r.used)+' delivered. Unmet demand was '+vol(r.unmet)+'.',
+   'Simulated leak '+vol(r.lost)+', spill '+vol(r.overflow)+'. A meter gap alone cannot identify the cause.'
+ ];
+ const render=()=>{$('reading').textContent='Simulation · Hour '+r.t+' · '+notes[$('part').selectedIndex]};
+ $('part').onchange=render;
+ render();
+}
