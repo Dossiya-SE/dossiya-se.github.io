@@ -5,13 +5,13 @@
 <meta name="description" content="Trace a rooftop tank overflow, compare monitoring schedules and inspect the evidence behind WaterSense ONE.">
 <link rel="stylesheet" href="one.css"><script defer src="model.js"></script></head>
 <body>
-<header><nav><a class="brand" href="#top"><svg width="27" height="36" viewBox="0 0 30 40" aria-hidden="true"><path fill="#057c87" d="M15 1Q1 18 1 25a14 14 0 0 0 28 0Q29 18 15 1"/><path d="M5 24q5-5 10 0t10 0M7 30q4-4 8 0t8 0" stroke="white" fill="none" stroke-width="2"/></svg>WaterSense <b>ONE</b></a><div><a href="studio.html">Guided lab</a><a href="#lab">Sensing lab</a><a href="#evidence">Evidence</a><a href="proposal.pdf">Proposal →</a></div></nav></header>
+<header><nav aria-label="Portfolio"><a class="brand" href="#top"><svg width="27" height="36" viewBox="0 0 30 40" aria-hidden="true"><path fill="#057c87" d="M15 1Q1 18 1 25a14 14 0 0 0 28 0Q29 18 15 1"/><path d="M5 24q5-5 10 0t10 0M7 30q4-4 8 0t8 0" stroke="white" fill="none" stroke-width="2"/></svg>WaterSense <b>ONE</b></a><div><a href="#top">Overview</a><a href="#lab">Lab</a><a href="#evidence">Evidence</a></div></nav></header>
 <main id="top">
 <section class="hero">
-<div><small>Water engineering &nbsp; / &nbsp; Bengaluru, India</small>
+<div><small>Building water systems · India</small>
 <h1>Where did the<br>water go?</h1>
-<p>A full tank takes in 100 litres in one hour. Residents use 40. Before paying for a repair, the building manager needs to know what happened to the other 60.</p>
-<div class="actions"><a class="btn" href="studio.html">Investigate the tank →</a><a href="#lab">Compare sensors ↓</a></div>
+<p>WaterSense ONE helps building managers investigate water loss and decide when a repair or another measurement is worth the cost.</p>
+<div class="actions"><a class="btn" href="studio.html">Try the guided lab →</a><a href="proposal.pdf">Read proposal (PDF)</a></div>
 </div>
 <figure>
 <svg viewBox="0 0 490 350" role="img" aria-label="One hour simulation. Tank storage is constant, 100 litres enter, 40 litres go to residents and 60 litres are unexplained.">
@@ -25,11 +25,16 @@
 <path d="M321 161H376V125" fill="none" stroke="#a75416" stroke-width="2" stroke-dasharray="5 4"/>
 <g font-family="Arial" fill="#103c50" font-weight="bold" font-size="24"><text x="25" y="73">100 L</text><text x="350" y="111" fill="#924304">60 L ?</text><text x="405" y="247">40 L</text><text x="181" y="215">ΔV = 0</text>
 <g font-size="14" letter-spacing="1"><text x="25" y="45">INLET</text><text x="330" y="80">UNEXPLAINED</text><text x="346" y="197">RESIDENTS</text><text x="183" y="189">STORAGE</text></g></g></svg>
-<figcaption>01 &nbsp; / &nbsp; Simulated water balance <span>1 hour</span></figcaption></figure></section>
-<section class="intro"><small>Decision method</small><h2>Is another measurement worth buying?</h2>
-<p>WaterSense ONE uses building records to narrow the possible causes of water loss. A test is worth considering when it could change the repair decision enough to cover its cost and delay.</p>
-<div class="steps"><article><h3>01 &nbsp; Trace the loss</h3>Allow ±5 L for each of the three readings. The gap spans 45 to 75 L. A leak and an overflow could both explain it.</article><article><h3>02 &nbsp; Inspect the tank</h3>In the demonstration, an inspection confirms overflow. Check the float valve before considering permanent monitoring.</article><article><h3>03 &nbsp; Verify the repair</h3>Repeat the balance. Keep unresolved cases open and refer threats to essential service to the responsible engineer.</article></div></section>
-<section id="lab"><p><a href="studio.html#engineering">Open the building model →</a> &nbsp; / &nbsp; <a href="studio.html#research">Explore costs and uncertainty →</a></p><small>Interactive lab &nbsp; / &nbsp; Synthetic scenarios</small><h2>How often should the sensor run?</h2><p>Compare two monitoring schedules with delayed direct repair. Try adding two hours of detection delay to the intermittent schedule. Watch which option costs least.</p>
+<figcaption>Simulated tank balance <span>1 hour</span></figcaption></figure></section>
+<section id="lab">
+<small>Interactive lab</small><h2>Start with a question</h2>
+<p>In one hour, 100 litres enter a tank and residents use 40. The water level stays constant. What could explain the remaining 60 litres?</p>
+<div class="steps">
+<a href="studio.html#guided"><small>Guided</small><h3>Where is water lost?</h3>Check the readings and learn why the gap alone cannot distinguish a leak from an overflow.<strong>Investigate the tank →</strong></a>
+<a href="studio.html#engineering"><small>Engineering</small><h3>Will the tank last?</h3>Adjust demand, storage and supply interruptions. Follow the water level over 24 hours.<strong>Model a building →</strong></a>
+<a href="studio.html#research"><small>Research</small><h3>Is monitoring worth it?</h3>Compare repair costs and see when uncertainty in the flow rate changes the decision.<strong>Test the economics →</strong></a>
+</div><p><a href="#comparison">Compare sensor schedules on this page ↓</a></p></section>
+<section id="comparison"><small>Quick experiment · Simulation</small><h2>How often should the sensor run?</h2><p>Choose “Two hours late” to see how a detection delay changes the least expensive option. Select “Reference case” to reset.</p>
 <div class="actions"><button id="reset">Reference case</button><button id="slow">Two hours late</button><button id="idle">Standby load</button></div>
 <div class="work"><div id="controls"></div><div class="results">
 <div aria-live="polite"><small>Lowest modelled cost</small><h3 id="winner"></h3><p id="why"></p></div>
@@ -42,8 +47,8 @@
 <p>Five year value in USD = [(30 × annual m³ saved + 8 × annual net kWh saved − 100) × 3.99271 − 500] ÷ 92.31. The original inputs are in Indian rupees. The discount rate is 8%. The <a href="https://fred.stlouisfed.org/series/DEXINUS">18 December 2026 reference rate</a> is fixed. Operational emissions use 0.727 kg CO₂/kWh. See the proposal for sources.</p>
 <p>Both options assume equal water service and final storage. The device draws 0.5 W when active. Idle power applies only during inactive time. Communications, transport, embodied emissions and assessment fees are excluded. A duty cycle alone cannot predict missed events. Actual response times require independent tests.</p></details>
 </section>
-<section id="evidence"><small>Research portfolio &nbsp; / &nbsp; Computational prototype</small><h2>What the evidence supports</h2>
+<section id="evidence"><small>Evidence · Computational prototype</small><h2>What the evidence supports</h2>
 <p>In a separate simulation, the decision value strategy matched manual inspection on cost and accuracy. It used fewer tests than the information gain strategy but lost 55.82 more litres per incident. Field savings and customer demand remain unverified.</p>
-<div class="links"><a href="studio.html#engineering">Engineering workspace <span>Explore a building →</span></a><a href="demo.html">Original tank demo <span>Four steps →</span></a><a href="proposal.pdf">Scientific proposal <span>6 pages · PDF →</span></a><a href="pitch.pdf">Project pitch <span>6 slides · PDF →</span></a><a href="evidence.zip" download>Reproduce the calculations <span>Python + data · ZIP ↓</span></a><a href="https://github.com/Dossiya-SE/dossiya-se.github.io/tree/watersense/a33-validation/watersense-regional/validation/a33">Validation repository <span>GitHub →</span></a><a href="../">Regional design laboratory <span>India atlas and design →</span></a><a href="../../watersense/">Diagnostic laboratory <span>Evidence and uncertainty →</span></a></div>
+<div class="links"><a href="proposal.pdf">Scientific proposal <span>6 pages · PDF →</span></a><a href="pitch.pdf">Project pitch <span>6 slides · PDF →</span></a><a href="evidence.zip" download>Reproduce the calculations <span>Python + data · ZIP ↓</span></a><a href="https://github.com/Dossiya-SE/dossiya-se.github.io/tree/watersense/a33-validation/watersense-regional/validation/a33">Validation repository <span>GitHub →</span></a></div><h3>Related tools</h3><div class="links"><a href="demo.html">Tank walkthrough <span>Four steps →</span></a><a href="offline.zip" download>Offline ZIP ↓</a><a href="../">Regional design laboratory <span>India atlas and design →</span></a><a href="../../watersense/">Diagnostic laboratory <span>Evidence and uncertainty →</span></a></div>
 <h3>Next step in Bengaluru</h3><p>Proposed work includes 130 exploratory runs and an 11 week residential pilot. The provisional site budget is US$351.53, subject to quotations. No pilot site is confirmed.</p></section>
-</main></body></html>
+</main><footer><a href="#top">Back to overview ↑</a></footer></body></html>
