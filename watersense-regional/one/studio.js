@@ -41,6 +41,17 @@ const groups={
     'Equipment lifecycle':[['life','Lifetime (years)',5,1,50,'',true],['co2','Embodied kg CO₂e per device',0,0,500]]
   }
 };
+const reviewFields=[
+ ['mass','Device mass in kg (0 if unknown)',0,0,10000],
+ ['reuse','Reused mass per device in kg',0,0,10000],
+ ['accessA','Group A essential demand met (%)',0,0,100],
+ ['accessB','Group B essential demand met (%)',0,0,100],
+ ['assessed','Group coverage evidence',['Unknown','Both groups assessed']],
+ ['due','Maintenance checks due',0,0,100000,'',true],
+ ['done','Checks completed on time',0,0,100000,'',true],
+ ['owner','Responsible operator',['Unconfirmed','Assigned']]
+];
+groups.research['Reuse, access and maintenance']=reviewFields;
 const examples={
  guided:{'Unexplained inlet':{},'Tank refilling':{change:60,stage:2},'Conflicting readings':{used:140,stage:2},'Service interruption':{service:1}},
  engineering:{'Stuck valve':{},'Overnight leak':{fault:1,length:10},'Interrupted supply':{fault:3,length:12},'Pump failure':{fault:2,length:9},'Healthy system':{fault:4}},
@@ -85,7 +96,14 @@ function inputs(keep=false){
  }).join('')+'</details>').join('');
  for(const [k,,d,,,u] of defs()){
   const input=$('f'+k);
-  input.oninput=()=>{if(k==='intensity'||origins[mode]!=='Pump estimate from daily model')origins[mode]='Edited simulation';$('status').textContent='Custom inputs';values[k]=input.value===''?NaN:Number(input.value)/factor(u);update()};
+  input.oninput=()=>{
+    if(k==='assessed'){
+      for(const key of ['accessA','accessB']){
+        values[key]=Number(input.value)?NaN:0;
+        $('f'+key).value='';
+      }
+    }
+    if(k==='intensity'||origins[mode]!=='Pump estimate from daily model')origins[mode]='Edited simulation';$('status').textContent='Custom inputs';values[k]=input.value===''?NaN:Number(input.value)/factor(u);update()};
  }
 }
 function validate(v){
@@ -94,6 +112,8 @@ function validate(v){
   if(!Number.isFinite(x)||(choices?(!Number.isInteger(x)||x<0||x>=d.length):(x<min-1e-9||x>max+1e-9||(int&&!Number.isInteger(x)))))
    return choices?'Invalid choice for '+title:title+' must be '+(int?'a whole number ':'')+'between '+fmt(min*factor(u),8)+' and '+fmt(max*factor(u),8)+'.';
  }
+ if(v.reuse>v.mass)return 'Reused mass cannot exceed device mass.';
+ if(v.done>v.due)return 'Completed checks cannot exceed checks due.';
  if(v.initial>v.capacity||v.reserve>v.capacity)return 'Initial storage and reserve must fit the tank.';
  if(v.source===1&&v.fault===2)return 'A pump failure requires a pumped supply.';
  if(v.lag>v.gain)return "Extra delay exceeds response gain. This model cannot evaluate repairs later than direct repair.";
@@ -106,6 +126,14 @@ function update(){
  $('inspector').hidden=true;
  $('reading').textContent='';
  $('tick').textContent='';
+ if(mode==='research'){
+   for(const key of ['accessA','accessB']){
+     const field=$('f'+key);
+     field.disabled=!values.assessed;
+     field.placeholder=values.assessed?'Enter coverage':'Unknown';
+     if(!values.assessed)field.value='';
+   }
+ }
  const error=validate(values);
  $('tools').hidden=mode==='guided';
  $('handoff').textContent='';
@@ -133,7 +161,32 @@ function update(){
      $('fintensity').value=fmt(k,10);
    }
  }
- const blocked=caseContext();
+ let blocked=caseContext();
+ if(mode==='research'){
+   const v=values,known=v.assessed===1,n=Math.ceil(5/v.life);
+   const metrics=[
+    ['Five year device installations per monitored option',n],
+    ['Reused material share',v.mass?fmt(100*v.reuse/v.mass)+'%':'Unknown'],
+    ['New material over five years',v.mass?fmt(n*(v.mass-v.reuse),3)+' kg':'Unknown'],
+    ['Essential coverage gap',known?fmt(Math.abs(v.accessA-v.accessB))+' percentage points':'Unknown'],
+    ['Lower group coverage',known?fmt(Math.min(v.accessA,v.accessB))+'%':'Unknown'],
+    ['Maintenance completed on time',v.due?fmt(100*v.done/v.due)+'%':'No checks due'],
+    ['Responsible operator',v.owner?'Assigned':'Unconfirmed']
+   ];
+   $('analysis').innerHTML='<h2>Service and resources</h2>'+metrics.map(x=>pair(...x)).join('')+
+    '<p>These are simulation inputs for a shared service scenario. Compare two anonymous groups over the same interval. Equal coverage can still mean shortages. Material estimates assume identical devices at replacement. Reuse does not automatically reduce costs or emissions.</p>';
+   if(known&&Math.min(v.accessA,v.accessB)<100)blocked='Essential demand is unmet for at least one group. Recheck service before ranking costs.';
+   if(!blocked){
+     const review=$('analysis').innerHTML;
+     research(v);
+     $('analysis').insertAdjacentHTML('afterbegin',review);
+     report.push([], ...metrics);
+     const note=document.createElement('p');
+     note.textContent=[!known?'Group access unverified.':'',!v.owner?'Assign an operator before acting.':'',v.done<v.due?'Review overdue checks.':''].filter(Boolean).join(' ');
+     if(note.textContent)$('decision').append(note);
+     return;
+   }
+ }
  if(mode==='research'&&blocked){
    verdict('Comparison suspended',blocked,'stop');
    $('csv').disabled=true;
@@ -327,7 +380,7 @@ $('motion').onclick=()=>{
 };
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('motion').disabled=true;$('motion').textContent='Reduced motion'}
 for(const id of ['currency','unit','rate'])$(id).onchange=()=>{inputs(true);update()};
-$('json').onclick=()=>download('WaterSense-'+mode+'.json',JSON.stringify({schema:2,mode,revision,units:'L,L/h,INR',source:'simulation',cases:caseValues(),origins},null,2),'application/json');
+$('json').onclick=()=>download('WaterSense-'+mode+'.json',JSON.stringify({schema:3,mode,revision,units:'L,L/h,INR',source:'simulation',cases:caseValues(),origins},null,2),'application/json');
 $('csv').onclick=()=>{
  const rows=[['Synthetic scenario',mode],['Model','A44 trial'],['Session revision',revision],['Source',origins[mode]],['Context',$('handoff').innerText],['Selected hour',mode==='engineering'?$('hour').value:'n/a'],['Currency', $('currency').value],['Conclusion',$('decision').querySelector('h2').textContent],['Input','Canonical value'],...defs().map(([k,label,d,,,u])=>[label+({q:' L/h',v:' L',c:' INR'}[u]||''),Array.isArray(d)?d[values[k]]:values[k]]),[],...report];
  download('WaterSense-'+mode+'.csv',rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv');
@@ -338,9 +391,12 @@ $('upload').onchange=async e=>{
  try{
   if(f.size>20000)throw Error();
   const x=JSON.parse(await f.text());
-  if(!modes.includes(x.mode)||![1,2].includes(x.schema))throw Error();
+  if(!modes.includes(x.mode)||![1,2,3].includes(x.schema))throw Error();
   const cases=x.schema===1?{[x.mode]:x.values}:x.cases;
-  if(x.schema===2&&(x.units!=='L,L/h,INR'||x.source!=='simulation'))throw Error();
+  if(x.schema>=2&&(x.units!=='L,L/h,INR'||x.source!=='simulation'))throw Error();
+  if(x.schema<3&&cases?.research){
+    for(const [key,,d] of reviewFields)cases.research[key]=Array.isArray(d)?0:d;
+  }
   if(!cases?.[x.mode]||Object.keys(cases).some(k=>!modes.includes(k)))throw Error();
   for(const [name,v] of Object.entries(cases)){
     if(!v||Array.isArray(v)||checkCase(name,v))throw Error();
@@ -349,7 +405,7 @@ $('upload').onchange=async e=>{
   for(const k of modes){
     delete saved[k];delete origins[k];
     if(cases[k]){
-      origins[k]=k==='research'&&cases.engineering&&x.schema===2&&x.origins?.research==='Pump estimate from daily model'?'Pump estimate from daily model':'Imported simulation';
+      origins[k]=k==='research'&&cases.engineering&&x.schema>=2&&x.origins?.research==='Pump estimate from daily model'?'Pump estimate from daily model':'Imported simulation';
       saved[k]=[cases[k],Object.keys(examples[k])[0]];
     }
   }

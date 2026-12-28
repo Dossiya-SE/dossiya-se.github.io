@@ -46,3 +46,20 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         assert not errors,errors
         print('Case transfer, legacy links, service, sensitivity and labels passed',folder==root)
         t.close()
+        t=browser.new_page(viewport={'width':320,'height':800})
+        t.context.set_offline(True)
+        t.set_default_timeout(3000)
+        t.goto(base+'studio.html#research')
+        t.get_by_text('Reuse, access and maintenance',exact=True).click()
+        assert t.is_disabled('#faccessA')
+        for k,v in [('mass','4'),('reuse','1'),('due','8'),('done','6')]:
+            t.fill('#f'+k,v)
+        assert all(v in t.inner_text('#analysis') for v in ('25%','3 kg','75%'))
+        t.select_option('#fassessed','1')
+        for k in ('accessA','accessB'):
+            t.fill('#f'+k,'80')
+        assert '0 percentage points' in t.inner_text('#analysis')
+        assert 'suspended' in t.inner_text('#decision') and t.is_disabled('#csv')
+        t.fill('#fdone','9')
+        assert 'cannot exceed' in t.inner_text('#error')
+        t.close()
