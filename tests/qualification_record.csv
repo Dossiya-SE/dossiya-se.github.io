@@ -1,0 +1,1 @@
+case_id,pair_id,protocol_version,model_commit,calibration_id,reference_id,operator_code,order,method,locked_utc,predicted_fault,predicted_location,truth_fault,truth_location,abstain_reason,action,verified_success,delay_h,predicted_low_L,predicted_high_L,observed_loss_L,energy_kWh,cost_INR,essential_deficit_L,recovery_h,recurrence,missing_reason,review_status
