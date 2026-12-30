@@ -68,6 +68,7 @@ const button=(id,label)=>'<button class="primary" id="'+id+'">'+label+'</button>
 const table=rows=>'<div class="scroll" tabindex="0" role="region" aria-label="Scrollable results"><table>'+rows.map((row,i)=>'<tr>'+row.map((x,j)=>i&&j?'<td>'+x+'</td>':'<th scope="'+(i?'row':'col')+'">'+x+'</th>').join('')+'</tr>').join('')+'</table></div>';
 const origins={};
 function loadMode(data){
+ showView("diagram");
  mode=modes.includes(location.hash.slice(1))?location.hash.slice(1):'guided';
  const i=modes.indexOf(mode);
  document.querySelectorAll('nav a').forEach((a,j)=>j===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -122,6 +123,9 @@ function validate(v){
 }
 let revision=0;
 function update(){
+ try{refreshModel()}finally{refreshEditor()}
+}
+function refreshModel(){
  revision++;
  $('inspector').hidden=true;
  $('reading').textContent='';
@@ -491,6 +495,107 @@ function caseContext(){
  link.textContent=mode==='engineering'?'Compare monitoring costs →':'Check daily supply →';
  panel.append(link);
  return stop;
+}
+
+// The workbench is a view over the existing model. No external database is loaded.
+$('tree').open=!matchMedia('(max-width:760px)').matches;
+$('toEditor').onclick=()=>{
+ const active=$('views').querySelector('[aria-pressed=true]');
+ active.focus();active.scrollIntoView({block:'start'});
+};
+const network=$('network');
+const processNames=['Inlet','Tank','Residents','Losses'];
+for(const name of processNames){
+ const node=document.createElement('button');
+ node.type='button';
+ node.append(document.createTextNode(name),document.createElement('b'));
+ node.onclick=()=>{ $('part').value=name;$('part').onchange();highlightProcess() };
+ network.append(node);
+}
+function highlightProcess(){
+ for(const [i,node] of [...network.children].entries())
+   node.setAttribute('aria-pressed',String(processNames[i]===$('part').value));
+}
+$('part').addEventListener('change',highlightProcess);
+
+const viewButtons=[...document.querySelectorAll('#views button')];
+$('results').append($('analysis'));
+$('docs').append($('methods'));
+function showView(id){
+
+ for(const btn of viewButtons){
+   const selected=btn.dataset.page===id;
+   btn.setAttribute('aria-pressed',String(selected));
+   btn.setAttribute('aria-controls',btn.dataset.page);
+   $(btn.dataset.page).hidden=!selected;
+ }
+ $('chart').hidden=id!=='diagram';
+}
+for(const btn of viewButtons)btn.onclick=()=>showView(btn.dataset.page);
+function explorer(){
+ const tree=$('branches');
+ if(tree.dataset.for===mode)return;
+ tree.dataset.for=mode;
+ tree.replaceChildren();
+ for(const [hash,title] of [['guided','01   Water balance'],['engineering','02   Supply system'],['research','03   Interventions']]){
+   const link=document.createElement('a');
+   link.href='#'+hash;link.textContent=title;
+   if(hash===mode)link.onclick=e=>{e.preventDefault();showView('diagram');$('toEditor').click()};
+   if(mode===hash)link.setAttribute('aria-current','page');
+   tree.append(link);
+   if(mode!==hash)continue;
+   Object.keys(groups[hash]).forEach((name,i)=>{
+     const item=document.createElement('button');
+     item.textContent=name;
+     item.onclick=()=>{
+       const panel=$('inputs').children[i];panel.open=true;
+       panel.querySelector('summary').focus();panel.scrollIntoView({block:'center'});
+     };
+     tree.append(item);
+   });
+ }
+}
+function refreshEditor(){
+ explorer();
+ network.hidden=true;
+ const v=values, inv=$('inventory'), impact=$('impact');
+ if(!report.length||$('csv').disabled){
+   inv.textContent=impact.textContent='Results unavailable. Review inputs and service constraints.';
+   if(!$('analysis').textContent)$('analysis').textContent=inv.textContent;
+   if(!$('methods').textContent)$('methods').textContent=inv.textContent;
+   return;
+ }
+ const heading='<small>Simulation · '+revision+'</small>';
+ const grid=(title,rows)=>heading+'<h2>'+title+'</h2>'+table(rows);
+ if(mode==='guided'){
+   const {lo,hi}=bounds(v);
+   inv.innerHTML=grid('Tank inventory · one hour',[['Exchange','Volume'],['Inlet',vol(v.inlet)],['Storage change',v.stage?vol(v.change):'Unknown'],['Resident use',v.stage>=2?vol(v.used):'Unknown']])+
+     '<p>Absolute error per reading is '+vol(v.error)+'.</p>';
+   impact.innerHTML=heading+'<h2>Water discrepancy</h2><p>'+(v.stage>=2?'Possible gap from '+vol(lo)+' to '+vol(hi)+'.':'Check storage and actual use before estimating a gap.')+'</p><p>One hour cannot establish annual water savings or emissions. Confirm the cause and duration separately.</p><a href="#engineering">Review daily supply →</a>';
+ }else if(mode==='engineering'){
+   const records=report.slice(1);
+   const row=records[Number($('hour').value)-1];
+   network.hidden=false;
+   const readings=[row[2],row[6],row[3],row[4]+row[5]];
+   for(const [i,node] of [...network.children].entries())
+     node.querySelector('b').textContent=vol(readings[i]);
+   highlightProcess();
+   const total=i=>records.reduce((a,row)=>a+row[i],0);
+   const start=records[0][1],end=records[23][6];
+   inv.innerHTML=grid('Daily water inventory',[['Exchange','Volume'],['Opening stock',vol(start)],['Supply',vol(total(2))],['Delivered',vol(total(3))],['Leakage',vol(total(4))],['Overflow',vol(total(5))],['Closing stock',vol(end)]])+
+   pair('Balance residual',vol(start+total(2)-total(3)-total(4)-total(5)-end))+'<p>Open Results for individual hours.</p>';
+   const losses=total(4)+total(5);
+   impact.innerHTML=grid('Daily consequences',[['Indicator','Amount'],['Physical losses',vol(losses)],['Unmet demand',vol(total(7))],['Essential deficit',vol(total(8))],['Pumping electricity',fmt(total(2)/1000*pumpModel(v).intensity,4)+' kWh']])+
+     '<p>Electricity uses the assumed pump operating point. No grid factor is assigned to this day.</p><a href="#research">Compare interventions →</a>';
+ }else{
+   const options=[['Continuous',estimate(v,1,0)],['Selected',estimate(v,v.duty/100,v.lag)]];
+   const matrix=(name,unit,fields)=>grid(name,[['Indicator',...options.map(([label])=>label)],...fields.map(([label,f])=>[label,...options.map(([,r])=>fmt(f(r),4))])])+'<p>'+unit+'</p>';
+   inv.innerHTML=matrix('Annual inventory','Changes relative to direct repair at central flow. Positive saved quantities indicate reductions.',[
+    ['Water saved (m³)',r=>r.water],['Pumping avoided (kWh)',r=>r.water*v.intensity],['Monitor load (kWh)',r=>r.load],['Net saved (kWh)',r=>r.energy]]);
+   impact.innerHTML=matrix('Climate contributions','Five years relative to direct repair. Positive values are avoided burdens. Negative values are additional burdens.',[
+    ['Pumping (kg CO₂)',r=>5*r.water*v.intensity*v.grid],['Monitoring (kg CO₂)',r=>-5*r.load*v.grid],['Equipment (kg CO₂e)',()=>-Math.ceil(5/v.life)*v.co2],['Partial net (kg CO₂e)',r=>r.total]])+
+    '<p>'+(!v.co2?'Equipment emissions are unquantified. Zero is a placeholder. ':'')+'Transport and disposal are excluded. This is a partial calculation. See Model for budget and uncertainty.</p>';
+ }
 }
 window.onhashchange=()=>{if(location.hash==='#workspace')return;saved[mode]=[values,scenario];const state=saved[location.hash.slice(1)];loadMode(state?.[0]);if(state){$('example').value=scenario=state[1];$('status').textContent='Restored session'}};
 loadMode();
