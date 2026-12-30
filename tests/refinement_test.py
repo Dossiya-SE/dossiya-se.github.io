@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         t.context.set_offline(True)
         t.set_default_timeout(3000)
         t.goto(base+'studio.html#research')
-        t.get_by_text('Reuse, access and maintenance',exact=True).click()
+        t.locator('#inputs').get_by_text('Reuse, access and maintenance',exact=True).click()
         assert t.is_disabled('#faccessA')
         for k,v in [('mass','4'),('reuse','1'),('due','8'),('done','6')]:
             t.fill('#f'+k,v)
